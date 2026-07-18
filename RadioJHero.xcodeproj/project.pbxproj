@@ -1,0 +1,926 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		095548173D5E479788B5310C /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = E5095B8FA3334DE88F686A22 /* Sentry */; };
+		871D1EE4300B025600E6AAAA /* CONTRIBUTING.md in Resources */ = {isa = PBXBuildFile; fileRef = 871D1EE1300B025600E6AAAA /* CONTRIBUTING.md */; };
+		871D1EE5300B025600E6AAAA /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 871D1EE3300B025600E6AAAA /* README.md */; };
+		871D1EE6300B025600E6AAAA /* .swiftlint.yml in Resources */ = {isa = PBXBuildFile; fileRef = 871D1EE0300B025600E6AAAA /* .swiftlint.yml */; };
+		871D1EE7300B025600E6AAAA /* LICENSE.md in Resources */ = {isa = PBXBuildFile; fileRef = 871D1EE2300B025600E6AAAA /* LICENSE.md */; };
+		871D1EE9300B02CC00E6AAAA /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = 871D1EE8300B02CC00E6AAAA /* .gitignore */; };
+		879BB4363013174600E55D1E /* OneSignalNotificationServiceExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 879BB42F3013174600E55D1E /* OneSignalNotificationServiceExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		879BB43F301318A300E55D1E /* OneSignalExtension in Frameworks */ = {isa = PBXBuildFile; productRef = 879BB43E301318A300E55D1E /* OneSignalExtension */; };
+		879BB441301318A300E55D1E /* OneSignalFramework in Frameworks */ = {isa = PBXBuildFile; productRef = 879BB440301318A300E55D1E /* OneSignalFramework */; };
+		879BB44630140BA500E55D1E /* AlgoliaCore in Frameworks */ = {isa = PBXBuildFile; productRef = 879BB44530140BA500E55D1E /* AlgoliaCore */; };
+		879BB44830140BA500E55D1E /* AlgoliaSearch in Frameworks */ = {isa = PBXBuildFile; productRef = 879BB44730140BA500E55D1E /* AlgoliaSearch */; };
+		87A0F2F1300C4DE100280879 /* SwiftUIIntrospect in Frameworks */ = {isa = PBXBuildFile; productRef = 87A0F2F0300C4DE100280879 /* SwiftUIIntrospect */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8717AD7C300AFFD80086215E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8717AD66300AFFD30086215E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8717AD6D300AFFD30086215E;
+			remoteInfo = RadioJHero;
+		};
+		8717AD86300AFFD80086215E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8717AD66300AFFD30086215E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8717AD6D300AFFD30086215E;
+			remoteInfo = RadioJHero;
+		};
+		879BB4343013174600E55D1E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8717AD66300AFFD30086215E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 879BB42E3013174600E55D1E;
+			remoteInfo = OneSignalNotificationServiceExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		879BB43B3013174600E55D1E /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 8;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				879BB4363013174600E55D1E /* OneSignalNotificationServiceExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 1;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		8717AD6E300AFFD30086215E /* RadioJHero.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RadioJHero.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8717AD7B300AFFD80086215E /* RadioJHeroTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RadioJHeroTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8717AD85300AFFD80086215E /* RadioJHeroUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RadioJHeroUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		871D1EE0300B025600E6AAAA /* .swiftlint.yml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = .swiftlint.yml; sourceTree = "<group>"; };
+		871D1EE1300B025600E6AAAA /* CONTRIBUTING.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CONTRIBUTING.md; sourceTree = "<group>"; };
+		871D1EE2300B025600E6AAAA /* LICENSE.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = LICENSE.md; sourceTree = "<group>"; };
+		871D1EE3300B025600E6AAAA /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		871D1EE8300B02CC00E6AAAA /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
+		879BB42F3013174600E55D1E /* OneSignalNotificationServiceExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OneSignalNotificationServiceExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		879BB43A3013174600E55D1E /* Exceptions for "OneSignalNotificationServiceExtension" folder in "OneSignalNotificationServiceExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 879BB42E3013174600E55D1E /* OneSignalNotificationServiceExtension */;
+		};
+		87B008F3300E75ED00EF4342 /* Exceptions for "RadioJHero" folder in "RadioJHero" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 8717AD6D300AFFD30086215E /* RadioJHero */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		8717AD70300AFFD30086215E /* RadioJHero */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				87B008F3300E75ED00EF4342 /* Exceptions for "RadioJHero" folder in "RadioJHero" target */,
+			);
+			path = RadioJHero;
+			sourceTree = "<group>";
+		};
+		8717AD7E300AFFD80086215E /* RadioJHeroTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = RadioJHeroTests;
+			sourceTree = "<group>";
+		};
+		8717AD88300AFFD80086215E /* RadioJHeroUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = RadioJHeroUITests;
+			sourceTree = "<group>";
+		};
+		879BB4303013174600E55D1E /* OneSignalNotificationServiceExtension */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				879BB43A3013174600E55D1E /* Exceptions for "OneSignalNotificationServiceExtension" folder in "OneSignalNotificationServiceExtension" target */,
+			);
+			path = OneSignalNotificationServiceExtension;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8717AD6B300AFFD30086215E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				095548173D5E479788B5310C /* Sentry in Frameworks */,
+				879BB44630140BA500E55D1E /* AlgoliaCore in Frameworks */,
+				879BB44830140BA500E55D1E /* AlgoliaSearch in Frameworks */,
+				879BB441301318A300E55D1E /* OneSignalFramework in Frameworks */,
+				87A0F2F1300C4DE100280879 /* SwiftUIIntrospect in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8717AD78300AFFD80086215E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8717AD82300AFFD80086215E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		879BB42C3013174600E55D1E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				879BB43F301318A300E55D1E /* OneSignalExtension in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		8717AD65300AFFD30086215E = {
+			isa = PBXGroup;
+			children = (
+				8717AD70300AFFD30086215E /* RadioJHero */,
+				8717AD7E300AFFD80086215E /* RadioJHeroTests */,
+				8717AD88300AFFD80086215E /* RadioJHeroUITests */,
+				871D1EE8300B02CC00E6AAAA /* .gitignore */,
+				871D1EE0300B025600E6AAAA /* .swiftlint.yml */,
+				871D1EE1300B025600E6AAAA /* CONTRIBUTING.md */,
+				871D1EE2300B025600E6AAAA /* LICENSE.md */,
+				871D1EE3300B025600E6AAAA /* README.md */,
+				879BB4303013174600E55D1E /* OneSignalNotificationServiceExtension */,
+				8717AD6F300AFFD30086215E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		8717AD6F300AFFD30086215E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8717AD6E300AFFD30086215E /* RadioJHero.app */,
+				8717AD7B300AFFD80086215E /* RadioJHeroTests.xctest */,
+				8717AD85300AFFD80086215E /* RadioJHeroUITests.xctest */,
+				879BB42F3013174600E55D1E /* OneSignalNotificationServiceExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8717AD6D300AFFD30086215E /* RadioJHero */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8717AD8F300AFFD80086215E /* Build configuration list for PBXNativeTarget "RadioJHero" */;
+			buildPhases = (
+				8717AD6A300AFFD30086215E /* Sources */,
+				8717AD6B300AFFD30086215E /* Frameworks */,
+				8717AD6C300AFFD30086215E /* Resources */,
+				879BB43B3013174600E55D1E /* Embed Foundation Extensions */,
+				191D8326530C408C8A9C481B /* Upload Debug Symbols to Sentry */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				879BB4353013174600E55D1E /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				8717AD70300AFFD30086215E /* RadioJHero */,
+			);
+			name = RadioJHero;
+			packageProductDependencies = (
+				E5095B8FA3334DE88F686A22 /* Sentry */,
+				87A0F2F0300C4DE100280879 /* SwiftUIIntrospect */,
+				879BB440301318A300E55D1E /* OneSignalFramework */,
+				879BB44530140BA500E55D1E /* AlgoliaCore */,
+				879BB44730140BA500E55D1E /* AlgoliaSearch */,
+			);
+			productName = RadioJHero;
+			productReference = 8717AD6E300AFFD30086215E /* RadioJHero.app */;
+			productType = "com.apple.product-type.application";
+		};
+		8717AD7A300AFFD80086215E /* RadioJHeroTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8717AD92300AFFD80086215E /* Build configuration list for PBXNativeTarget "RadioJHeroTests" */;
+			buildPhases = (
+				8717AD77300AFFD80086215E /* Sources */,
+				8717AD78300AFFD80086215E /* Frameworks */,
+				8717AD79300AFFD80086215E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8717AD7D300AFFD80086215E /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				8717AD7E300AFFD80086215E /* RadioJHeroTests */,
+			);
+			name = RadioJHeroTests;
+			packageProductDependencies = (
+			);
+			productName = RadioJHeroTests;
+			productReference = 8717AD7B300AFFD80086215E /* RadioJHeroTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		8717AD84300AFFD80086215E /* RadioJHeroUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8717AD95300AFFD80086215E /* Build configuration list for PBXNativeTarget "RadioJHeroUITests" */;
+			buildPhases = (
+				8717AD81300AFFD80086215E /* Sources */,
+				8717AD82300AFFD80086215E /* Frameworks */,
+				8717AD83300AFFD80086215E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8717AD87300AFFD80086215E /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				8717AD88300AFFD80086215E /* RadioJHeroUITests */,
+			);
+			name = RadioJHeroUITests;
+			packageProductDependencies = (
+			);
+			productName = RadioJHeroUITests;
+			productReference = 8717AD85300AFFD80086215E /* RadioJHeroUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		879BB42E3013174600E55D1E /* OneSignalNotificationServiceExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 879BB4373013174600E55D1E /* Build configuration list for PBXNativeTarget "OneSignalNotificationServiceExtension" */;
+			buildPhases = (
+				879BB42B3013174600E55D1E /* Sources */,
+				879BB42C3013174600E55D1E /* Frameworks */,
+				879BB42D3013174600E55D1E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				879BB4303013174600E55D1E /* OneSignalNotificationServiceExtension */,
+			);
+			name = OneSignalNotificationServiceExtension;
+			packageProductDependencies = (
+				879BB43E301318A300E55D1E /* OneSignalExtension */,
+			);
+			productName = OneSignalNotificationServiceExtension;
+			productReference = 879BB42F3013174600E55D1E /* OneSignalNotificationServiceExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8717AD66300AFFD30086215E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2660;
+				LastUpgradeCheck = 2660;
+				TargetAttributes = {
+					8717AD6D300AFFD30086215E = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					8717AD7A300AFFD80086215E = {
+						CreatedOnToolsVersion = 26.6;
+						TestTargetID = 8717AD6D300AFFD30086215E;
+					};
+					8717AD84300AFFD80086215E = {
+						CreatedOnToolsVersion = 26.6;
+						TestTargetID = 8717AD6D300AFFD30086215E;
+					};
+					879BB42E3013174600E55D1E = {
+						CreatedOnToolsVersion = 26.6;
+					};
+				};
+			};
+			buildConfigurationList = 8717AD69300AFFD30086215E /* Build configuration list for PBXProject "RadioJHero" */;
+			developmentRegion = "pt-BR";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				"pt-BR",
+			);
+			mainGroup = 8717AD65300AFFD30086215E;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				840486CBB4CC40F493ED46ED /* XCRemoteSwiftPackageReference "sentry-cocoa" */,
+				87A0F2EF300C4DE100280879 /* XCRemoteSwiftPackageReference "swiftui-introspect" */,
+				879BB43D301318A300E55D1E /* XCRemoteSwiftPackageReference "OneSignal-XCFramework" */,
+				879BB44430140BA500E55D1E /* XCRemoteSwiftPackageReference "algoliasearch-client-swift" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 8717AD6F300AFFD30086215E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8717AD6D300AFFD30086215E /* RadioJHero */,
+				8717AD7A300AFFD80086215E /* RadioJHeroTests */,
+				8717AD84300AFFD80086215E /* RadioJHeroUITests */,
+				879BB42E3013174600E55D1E /* OneSignalNotificationServiceExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8717AD6C300AFFD30086215E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				871D1EE9300B02CC00E6AAAA /* .gitignore in Resources */,
+				871D1EE4300B025600E6AAAA /* CONTRIBUTING.md in Resources */,
+				871D1EE5300B025600E6AAAA /* README.md in Resources */,
+				871D1EE6300B025600E6AAAA /* .swiftlint.yml in Resources */,
+				871D1EE7300B025600E6AAAA /* LICENSE.md in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8717AD79300AFFD80086215E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8717AD83300AFFD80086215E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		879BB42D3013174600E55D1E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		191D8326530C408C8A9C481B /* Upload Debug Symbols to Sentry */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${TARGET_NAME}",
+			);
+			name = "Upload Debug Symbols to Sentry";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# This script is responsible for uploading debug symbols and source context for Sentry.
+if which sentry-cli >/dev/null; then
+  export SENTRY_ORG=radiojhero
+  export SENTRY_PROJECT=ios-app
+  ERROR=$(sentry-cli debug-files upload --include-sources \"$DWARF_DSYM_FOLDER_PATH\" 2>&1 >/dev/null)
+  if [ ! $? -eq 0 ]; then
+    echo \"warning: sentry-cli - $ERROR\"
+  fi
+else
+  echo \"warning: sentry-cli not installed, download from https://github.com/getsentry/sentry-cli/releases\"
+fi
+";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8717AD6A300AFFD30086215E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8717AD77300AFFD80086215E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8717AD81300AFFD80086215E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		879BB42B3013174600E55D1E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8717AD7D300AFFD80086215E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8717AD6D300AFFD30086215E /* RadioJHero */;
+			targetProxy = 8717AD7C300AFFD80086215E /* PBXContainerItemProxy */;
+		};
+		8717AD87300AFFD80086215E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8717AD6D300AFFD30086215E /* RadioJHero */;
+			targetProxy = 8717AD86300AFFD80086215E /* PBXContainerItemProxy */;
+		};
+		879BB4353013174600E55D1E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 879BB42E3013174600E55D1E /* OneSignalNotificationServiceExtension */;
+			targetProxy = 879BB4343013174600E55D1E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		8717AD8D300AFFD80086215E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		8717AD8E300AFFD80086215E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		8717AD90300AFFD80086215E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = RadioJHero/RadioJHero.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 9YVNBNP55J;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = "NO";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RadioJHero/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Rádio J-Hero";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.radiojhero.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		8717AD91300AFFD80086215E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = RadioJHero/RadioJHero.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 9YVNBNP55J;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = "NO";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RadioJHero/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Rádio J-Hero";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.radiojhero.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		8717AD93300AFFD80086215E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.radiojhero.RadioJHeroTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RadioJHero.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/RadioJHero";
+			};
+			name = Debug;
+		};
+		8717AD94300AFFD80086215E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.radiojhero.RadioJHeroTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RadioJHero.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/RadioJHero";
+			};
+			name = Release;
+		};
+		8717AD96300AFFD80086215E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.radiojhero.RadioJHeroUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = RadioJHero;
+			};
+			name = Debug;
+		};
+		8717AD97300AFFD80086215E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.radiojhero.RadioJHeroUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = RadioJHero;
+			};
+			name = Release;
+		};
+		879BB4383013174600E55D1E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = OneSignalNotificationServiceExtension/OneSignalNotificationServiceExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = 9YVNBNP55J;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = OneSignalNotificationServiceExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = OneSignalNotificationServiceExtension;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.radiojhero.app.OneSignalNotificationServiceExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		879BB4393013174600E55D1E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = OneSignalNotificationServiceExtension/OneSignalNotificationServiceExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = 9YVNBNP55J;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = OneSignalNotificationServiceExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = OneSignalNotificationServiceExtension;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.radiojhero.app.OneSignalNotificationServiceExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8717AD69300AFFD30086215E /* Build configuration list for PBXProject "RadioJHero" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8717AD8D300AFFD80086215E /* Debug */,
+				8717AD8E300AFFD80086215E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8717AD8F300AFFD80086215E /* Build configuration list for PBXNativeTarget "RadioJHero" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8717AD90300AFFD80086215E /* Debug */,
+				8717AD91300AFFD80086215E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8717AD92300AFFD80086215E /* Build configuration list for PBXNativeTarget "RadioJHeroTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8717AD93300AFFD80086215E /* Debug */,
+				8717AD94300AFFD80086215E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8717AD95300AFFD80086215E /* Build configuration list for PBXNativeTarget "RadioJHeroUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8717AD96300AFFD80086215E /* Debug */,
+				8717AD97300AFFD80086215E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		879BB4373013174600E55D1E /* Build configuration list for PBXNativeTarget "OneSignalNotificationServiceExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				879BB4383013174600E55D1E /* Debug */,
+				879BB4393013174600E55D1E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		840486CBB4CC40F493ED46ED /* XCRemoteSwiftPackageReference "sentry-cocoa" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/getsentry/sentry-cocoa";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.0.0;
+			};
+			traits = (
+			);
+		};
+		879BB43D301318A300E55D1E /* XCRemoteSwiftPackageReference "OneSignal-XCFramework" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/OneSignal/OneSignal-XCFramework";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.5.5;
+			};
+		};
+		879BB44430140BA500E55D1E /* XCRemoteSwiftPackageReference "algoliasearch-client-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/algolia/algoliasearch-client-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.46.3;
+			};
+		};
+		87A0F2EF300C4DE100280879 /* XCRemoteSwiftPackageReference "swiftui-introspect" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/siteline/swiftui-introspect";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 26.0.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		879BB43E301318A300E55D1E /* OneSignalExtension */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 879BB43D301318A300E55D1E /* XCRemoteSwiftPackageReference "OneSignal-XCFramework" */;
+			productName = OneSignalExtension;
+		};
+		879BB440301318A300E55D1E /* OneSignalFramework */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 879BB43D301318A300E55D1E /* XCRemoteSwiftPackageReference "OneSignal-XCFramework" */;
+			productName = OneSignalFramework;
+		};
+		879BB44530140BA500E55D1E /* AlgoliaCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 879BB44430140BA500E55D1E /* XCRemoteSwiftPackageReference "algoliasearch-client-swift" */;
+			productName = AlgoliaCore;
+		};
+		879BB44730140BA500E55D1E /* AlgoliaSearch */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 879BB44430140BA500E55D1E /* XCRemoteSwiftPackageReference "algoliasearch-client-swift" */;
+			productName = AlgoliaSearch;
+		};
+		87A0F2F0300C4DE100280879 /* SwiftUIIntrospect */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 87A0F2EF300C4DE100280879 /* XCRemoteSwiftPackageReference "swiftui-introspect" */;
+			productName = SwiftUIIntrospect;
+		};
+		E5095B8FA3334DE88F686A22 /* Sentry */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 840486CBB4CC40F493ED46ED /* XCRemoteSwiftPackageReference "sentry-cocoa" */;
+			productName = Sentry;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 8717AD66300AFFD30086215E /* Project object */;
+}
