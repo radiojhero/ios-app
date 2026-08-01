@@ -43,15 +43,6 @@ extension Bundle {
     }
 }
 
-@Observable
-class NavigationRouter {
-    var path = NavigationPath()
-
-    func navigate(to url: URL) {
-        path.append(url)
-    }
-}
-
 struct SettingsView: View {
     @AppStorage("stream")
     private var stream: StreamingMode = .full
@@ -61,9 +52,6 @@ struct SettingsView: View {
 
     @AppStorage("notification")
     private var notification: NotificationMode = .none
-
-    @State
-    private var router = NavigationRouter()
 
     @State
     private var promptAppSettings = false
@@ -125,85 +113,81 @@ struct SettingsView: View {
     }
 
     var body: some View {
-        NavigationStack(path: $router.path) {
-            Form {
-                Section {
-                    Button {
-                        router.navigate(to: URL(string: ConfigFetcher.getConfig("aboutUrl") as! String)!)
-                    } label: {
-                        HStack {
-                            Text("settings.about")
-                            Spacer()
-                            Image(systemName: "chevron.right")
-                                .foregroundStyle(.secondary)
-                                .imageScale(.small)
-                        }
-                    }
-                }
-                .listRowSeparatorTint(Color("JHBorderColor"))
-                .listRowBackground(Color("JHBackgroundColor3"))
-
-                Picker("settings.stream", selection: $stream) {
-                    ForEach(StreamingMode.allCases) {
-                        Text($0.localized).tag($0)
-                    }
-                }
-                .onChange(of: stream) { _, newValue in
-                    changeStream(newValue)
-                }
-                .listRowSeparatorTint(Color("JHBorderColor"))
-                .listRowBackground(Color("JHBackgroundColor3"))
-
-                Picker("settings.appearance", selection: $appearance) {
-                    ForEach(AppearanceMode.allCases) {
-                        Text($0.localized).tag($0)
-                    }
-                }
-                .listRowSeparatorTint(Color("JHBorderColor"))
-                .listRowBackground(Color("JHBackgroundColor3"))
-
-                Picker("settings.notification", selection: $notification) {
-                    ForEach(NotificationMode.allCases) {
-                        Text($0.localized).tag($0)
-                    }
-                }
-                .onChange(of: notification) { _, newValue in
-                    setupNotifications(newValue)
-                }
-                .listRowSeparatorTint(Color("JHBorderColor"))
-                .listRowBackground(Color("JHBackgroundColor3"))
-                .alert("settings.notification.denied", isPresented: $promptAppSettings) {
-                    Button("yes", role: .confirm) {
-                        OneSignal.Notifications.requestPermission(nil, fallbackToSettings: true)
-                    }
-                    Button("no", role: .cancel) {}
-                } message: {
-                    Text("settings.notification.denied.blurb")
-                }
-
-                Section {
-                    Text(verbatim: "v\(Bundle.main.appVersion) — Made with love by Armando Meziat")
-                        .font(.footnote)
-                        .foregroundStyle(Color("JHForegroundColor"))
-                        .opacity(0.5)
-                        .frame(maxWidth: .infinity)
-                }
-                .listRowBackground(Color.clear)
+        Form {
+            Section {
+                NavigationLink("settings.about", value: URL(string: ConfigFetcher.getConfig("aboutUrl") as! String)!)
             }
-            .navigationBarTitleDisplayMode(.inline)
-            .formStyle(.grouped)
-            .pickerStyle(.inline)
-            .scrollContentBackground(.hidden)
-            .tintIndicator()
-            .background(Color("JHBackgroundColor2"))
-            .logoNavigationBar()
-            .navigationTitle("settings")
-            .handleDeepLinks()
+            .listRowSeparatorTint(Color("JHBorderColor"))
+            .listRowBackground(Color("JHBackgroundColor3"))
+
+            Picker("settings.stream", selection: $stream) {
+                ForEach(StreamingMode.allCases) {
+                    Text($0.localized).tag($0)
+                }
+            }
+            .onChange(of: stream) { _, newValue in
+                changeStream(newValue)
+            }
+            .listRowSeparatorTint(Color("JHBorderColor"))
+            .listRowBackground(Color("JHBackgroundColor3"))
+
+            Picker("settings.appearance", selection: $appearance) {
+                ForEach(AppearanceMode.allCases) {
+                    Text($0.localized).tag($0)
+                }
+            }
+            .listRowSeparatorTint(Color("JHBorderColor"))
+            .listRowBackground(Color("JHBackgroundColor3"))
+
+            Picker("settings.notification", selection: $notification) {
+                ForEach(NotificationMode.allCases) {
+                    Text($0.localized).tag($0)
+                }
+            }
+            .onChange(of: notification) { _, newValue in
+                setupNotifications(newValue)
+            }
+            .listRowSeparatorTint(Color("JHBorderColor"))
+            .listRowBackground(Color("JHBackgroundColor3"))
+            .alert("settings.notification.denied", isPresented: $promptAppSettings) {
+                Button("yes", role: .confirm) {
+                    OneSignal.Notifications.requestPermission(nil, fallbackToSettings: true)
+                }
+                Button("no", role: .cancel) {}
+            } message: {
+                Text("settings.notification.denied.blurb")
+            }
+
+            Section {
+                Text(verbatim: "v\(Bundle.main.appVersion) — Made with love by Armando Meziat")
+                    .font(.footnote)
+                    .foregroundStyle(Color("JHForegroundColor"))
+                    .opacity(0.5)
+                    .frame(maxWidth: .infinity)
+            }
+            .listRowBackground(Color.clear)
         }
-        .environment(router)
+        .navigationBarTitleDisplayMode(.inline)
+        .formStyle(.grouped)
+        .pickerStyle(.inline)
+        .scrollContentBackground(.hidden)
+        .tintIndicator()
+        .background(Color("JHBackgroundColor2"))
+        .logoNavigationBar()
+        .navigationTitle("settings")
     }
 }
 
 #Preview {
-    SettingsView()
+    @Previewable
+    @State
+    var router = NavigationRouter()
+
+    NavigationStack(path: $router.path) {
+        SettingsView()
+            .navigationDestination(for: URL.self) { url in
+                WebPageView(url: url)
+            }
+    }
+    .environment(router)
 }

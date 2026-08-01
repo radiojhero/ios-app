@@ -103,3 +103,12 @@ func attributedStringFromHTML(_ html: String, _ size: CGFloat) -> AttributedStri
 func getLocale() -> Locale {
     return Locale(identifier: Bundle.main.preferredLocalizations.first ?? "pt-BR")
 }
+
+@Observable
+class NavigationRouter {
+    var path = NavigationPath()
+
+    func navigate(to url: URL) {
+        path.append(url)
+    }
+}

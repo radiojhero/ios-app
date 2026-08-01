@@ -83,7 +83,6 @@ struct WebPageView: View {
                     configureDecider()
                 }
         }
-        .handleDeepLinks()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color("JHBackgroundColor"))
         .logoNavigationBar()
