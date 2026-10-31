@@ -89,6 +89,7 @@ struct ContentView: View {
         .tabBarMinimizeBehavior(selectedTab == .now ? .automatic : .onScrollDown)
         .foregroundStyle(Color("JHForegroundColor"))
         .preferredColorScheme(appearance.colorScheme)
+        .tabViewSearchActivation(.searchTabSelection)
     }
 }
 
