@@ -78,14 +78,14 @@ struct PostItemView: View {
                         }
                         .colorScheme(.dark)
                         .frame(width: 75, height: 50)
-                        .background(
+                        .background {
                             LinearGradient(
                                 colors: [.clear, .black],
                                 startPoint: .top,
                                 endPoint: .bottom
                             )
                             .opacity(isLoading ? 0.25 : 1)
-                        )
+                        }
                     }
                 }
                 .clipShape(.rect(cornerRadius: 5))

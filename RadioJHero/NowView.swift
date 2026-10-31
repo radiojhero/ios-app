@@ -119,14 +119,14 @@ struct NowView: View {
                     .padding(10)
                     .padding(.top, 70)
                     .colorScheme(.dark)
-                    .background(
+                    .background {
                         LinearGradient(
                             colors: [.clear, .black],
                             startPoint: .top,
                             endPoint: .bottom
                         )
                         .opacity(noMetadata ? 0.25 : 1)
-                    )
+                    }
                 }
                 .clipShape(.rect(cornerRadius: 10))
 
