@@ -96,8 +96,32 @@ class StreamingFetcher {
         NotificationCenter.default.addObserver(forName: .metadataFetched, object: nil, queue: nil) { notification in
             setupNowPlaying(notification.userInfo?["metadata"] as? Metadata)
         }
-        NotificationCenter.default.addObserver(forName: AVAudioSession.interruptionNotification, object: AVAudioSession.sharedInstance(), queue: nil) { notification in
-            handleInterruption(notification: notification)
+        NotificationCenter.default.addObserver(forName: AVAudioSession.didBecomeInactiveNotification, object: AVAudioSession.sharedInstance(), queue: nil) { notification in
+            guard let context = notification.userInfo?[AVAudioSession.deactivationContextKey] as? AVAudioSession.DeactivationContext else {
+                return
+            }
+
+
+            switch context.source {
+            case .app, .system:
+                stop()
+            @unknown default:
+                break
+            }
+        }
+        NotificationCenter.default.addObserver(forName: AVAudioSession.resumptionRecommendationNotification, object: AVAudioSession.sharedInstance(), queue: nil) { notification in
+            guard let context = notification.userInfo?[AVAudioSession.resumptionContextKey] as? AVAudioSession.ResumptionContext else {
+                return
+            }
+
+            switch context.recommendation {
+            case .shouldResume:
+                start()
+            case .shouldNotResume:
+                break
+            @unknown default:
+                break
+            }
         }
     }
 
@@ -158,30 +182,6 @@ class StreamingFetcher {
                     nowPlaying.nowPlayingInfo?[MPMediaItemPropertyArtwork] = nil
                 }
             }
-        }
-    }
-
-    private static func handleInterruption(notification: Notification) {
-        guard let userInfo = notification.userInfo,
-            let typeValue = userInfo[AVAudioSessionInterruptionTypeKey] as? UInt,
-            let type = AVAudioSession.InterruptionType(rawValue: typeValue) else {
-                return
-        }
-
-        switch type {
-        case .began:
-            stop()
-        case .ended:
-            guard let optionsValue = userInfo[AVAudioSessionInterruptionOptionKey] as? UInt else {
-                return
-            }
-
-            let options = AVAudioSession.InterruptionOptions(rawValue: optionsValue)
-
-            if options.contains(.shouldResume) {
-                start()
-            }
-        default: ()
         }
     }
 }
