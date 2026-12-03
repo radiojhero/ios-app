@@ -38,7 +38,7 @@ struct LyricsView: View {
     private var currentVerseId = ""
 
     private var isRawLyrics: Bool {
-        guard let item = metadata?.current_song_lyrics?.first(where: { item in item.id == "raw" }) else {
+        guard metadata?.current_song_lyrics?.first(where: { item in item.id == "raw" }) != nil else {
             return false
         }
 
