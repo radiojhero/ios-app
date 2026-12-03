@@ -3,8 +3,8 @@ import SwiftUIIntrospect
 
 struct ResponseStatus: Identifiable {
     let id = UUID()
-    let title: LocalizedStringKey
     let message: LocalizedStringKey
+    var success = false
 }
 
 struct InteractView: View {
@@ -12,9 +12,6 @@ struct InteractView: View {
 
     @State
     private var isAnimating = false
-
-    @Environment(NavigationRouter.self)
-    private var router
 
     @State
     private var name = ""
@@ -118,7 +115,10 @@ struct InteractView: View {
     private var isFetchingSongs = true
 
     @State
-    private var responseStatus: ResponseStatus?
+    private var responseStatus = ResponseStatus(message: "")
+
+    @State
+    private var isDone = false
 
     private func makeSongRequest() {
         isMakingSongRequest = true
@@ -141,7 +141,8 @@ struct InteractView: View {
             DispatchQueue.main.async {
                 guard let data = data, error == nil else {
                     print("error", error ?? "Unknown error")
-                    responseStatus = ResponseStatus(title: "error", message: "error_long")
+                    responseStatus = ResponseStatus(message: "error_long")
+                    isDone = true
                     isMakingSongRequest = false
                     return
                 }
@@ -149,20 +150,14 @@ struct InteractView: View {
                 let responseString = String(data: data, encoding: .utf8) ?? "error_long"
 
                 guard isPlaylist ? responseString.isEmpty : responseString == "true" else {
-                    responseStatus = ResponseStatus(title: "error", message: LocalizedStringKey(responseString))
+                    responseStatus = ResponseStatus(message: LocalizedStringKey(responseString))
+                    isDone = true
                     isMakingSongRequest = false
                     return
                 }
 
-                name = ""
-                nameError = nil
-                song = ""
-                songFile = ""
-                songError = nil
-                message = ""
-                messageError = nil
-
-                responseStatus = ResponseStatus(title: "success", message: isPlaylist ? "interact.success.playlist" : "interact.success")
+                responseStatus = ResponseStatus(message: isPlaylist ? "interact.success.playlist" : "interact.success", success: true)
+                isDone = true
                 isMakingSongRequest = false
             }
         }
@@ -170,282 +165,299 @@ struct InteractView: View {
         task.resume()
     }
 
+    @Environment(\.dismiss) private var dismiss
+
     private var isPlaylist: Bool { radioShowType == .playlist }
 
     var body: some View {
-        GeometryReader { geometry in
-            ScrollView {
-                VStack(spacing: 0) {
-                    Text(
-                        isPlaylist
-                        ? "interact.blurb.playlist"
-                        : radioShowType == .podcast
-                        ? "interact.blurb.podcast"
-                        : "interact.blurb.live"
-                    )
-                    .multilineTextAlignment(.center)
-                    .padding(.vertical, 20)
+        NavigationStack {
+            GeometryReader { geometry in
+                ScrollView {
+                    VStack(spacing: 0) {
+                        Text(
+                            isPlaylist
+                            ? "interact.blurb.playlist"
+                            : radioShowType == .podcast
+                            ? "interact.blurb.podcast"
+                            : "interact.blurb.live"
+                        )
+                        .multilineTextAlignment(.center)
+                        .padding(.vertical, 20)
 
-                    if radioShowType != .podcast {
-                        TextField("interact.name", text: $name)
-                            .autocapitalization(.words)
-                            .autocorrectionDisabled()
-                            .focused($nameFocused)
-                            .textFieldStyle(.plain)
-                            .padding(10)
-                            .background(Color("JHBackgroundColor3"))
-                            .clipShape(.rect(cornerRadius: 8))
-                            .overlay {
-                                RoundedRectangle(cornerRadius: 8)
-                                    .strokeBorder(resolveBorderColor(nameError), lineWidth: 1)
-                            }
-                            .onChange(of: name) { _, _ in
-                                if !(nameError?.isEmpty ?? true) {
-                                    let _ = nameValidate()
-                                }
-                            }
-                            .onChange(of: nameFocused) { _, newValue in
-                                if !newValue {
-                                    let _ = nameValidate()
-                                }
-                            }
-
-                        ErrorMessageView(error: nameError)
-
-                        ZStack {
-                            TextField("interact.song", text: $song)
-                                .autocapitalization(.none)
+                        if radioShowType != .podcast {
+                            TextField("interact.name", text: $name)
+                                .autocapitalization(.words)
                                 .autocorrectionDisabled()
-                                .focused($songFocused)
+                                .focused($nameFocused)
                                 .textFieldStyle(.plain)
                                 .padding(10)
                                 .background(Color("JHBackgroundColor3"))
-                                .clipShape(.rect(
-                                    topLeadingRadius: 8,
-                                    bottomLeadingRadius: songDropdownVisible ? 0 : 8,
-                                    bottomTrailingRadius: songDropdownVisible ? 0 : 8,
-                                    topTrailingRadius: 8,
-                                ))
+                                .clipShape(.rect(cornerRadius: 8))
                                 .overlay {
-                                    UnevenRoundedRectangle(cornerRadii: .init(
-                                        topLeading: 8,
-                                        bottomLeading: songDropdownVisible ? 0 : 8,
-                                        bottomTrailing: songDropdownVisible ? 0 : 8,
-                                        topTrailing: 8,
+                                    RoundedRectangle(cornerRadius: 8)
+                                        .strokeBorder(resolveBorderColor(nameError), lineWidth: 1)
+                                }
+                                .onChange(of: name) { _, _ in
+                                    if !(nameError?.isEmpty ?? true) {
+                                        let _ = nameValidate()
+                                    }
+                                }
+                                .onChange(of: nameFocused) { _, newValue in
+                                    if !newValue {
+                                        let _ = nameValidate()
+                                    }
+                                }
+
+                            ErrorMessageView(error: nameError)
+
+                            ZStack {
+                                TextField("interact.song", text: $song)
+                                    .autocapitalization(.none)
+                                    .autocorrectionDisabled()
+                                    .focused($songFocused)
+                                    .textFieldStyle(.plain)
+                                    .padding(10)
+                                    .background(Color("JHBackgroundColor3"))
+                                    .clipShape(.rect(
+                                        topLeadingRadius: 8,
+                                        bottomLeadingRadius: songDropdownVisible ? 0 : 8,
+                                        bottomTrailingRadius: songDropdownVisible ? 0 : 8,
+                                        topTrailingRadius: 8,
                                     ))
-                                    .strokeBorder(resolveBorderColor(songError), lineWidth: 1)
-                                }
-                                .padding(.top, 20)
-                                .zIndex(2)
-                                .onChange(of: song) { _, _ in
-                                    if !(songError?.isEmpty ?? true) {
+                                    .overlay {
+                                        UnevenRoundedRectangle(cornerRadii: .init(
+                                            topLeading: 8,
+                                            bottomLeading: songDropdownVisible ? 0 : 8,
+                                            bottomTrailing: songDropdownVisible ? 0 : 8,
+                                            topTrailing: 8,
+                                        ))
+                                        .strokeBorder(resolveBorderColor(songError), lineWidth: 1)
+                                    }
+                                    .padding(.top, 20)
+                                    .zIndex(2)
+                                    .onChange(of: song) { _, _ in
+                                        if !(songError?.isEmpty ?? true) {
+                                            let _ = songValidate()
+                                        }
+
+                                        songDropdownState = max(1, songDropdownState - 1)
+
+                                        if songDropdownState < 2 {
+                                            songFile = ""
+                                        }
+                                    }
+                                    .onChange(of: songFocused) { _, newValue in
+                                        guard !newValue else {
+                                            return
+                                        }
+
                                         let _ = songValidate()
-                                    }
 
-                                    songDropdownState = max(1, songDropdownState - 1)
-
-                                    if songDropdownState < 2 {
-                                        songFile = ""
+                                        if isPlaylist && songFile.isEmpty {
+                                            song = ""
+                                        }
                                     }
-                                }
-                                .onChange(of: songFocused) { _, newValue in
-                                    guard !newValue else {
-                                        return
-                                    }
-
-                                    let _ = songValidate()
-
-                                    if isPlaylist && songFile.isEmpty {
-                                        song = ""
-                                    }
-                                }
-                            if songDropdownVisible {
-                                List {
-                                    ForEach(filteredOptions, id: \.self) { option in
-                                        Button {
-                                            song = String(describing: option)
-                                            songFile = option.path ?? ""
-                                            songDropdownState = 3
-                                        } label: {
-                                            HStack {
-                                                AsyncImage(url: option.cover) { phase in
-                                                    switch phase {
-                                                    case .success(let image):
-                                                        image
-                                                            .resizable()
-                                                            .scaledToFill()
-                                                    default:
-                                                        ZStack {
-                                                            Rectangle()
-                                                                .fill(.jhBorder)
-                                                                .aspectRatio(contentMode: .fit)
-                                                            Image(systemName: "music.note")
-                                                                .opacity(0.5)
+                                if songDropdownVisible {
+                                    List {
+                                        ForEach(filteredOptions, id: \.self) { option in
+                                            Button {
+                                                song = String(describing: option)
+                                                songFile = option.path ?? ""
+                                                songDropdownState = 3
+                                            } label: {
+                                                HStack {
+                                                    AsyncImage(url: option.cover) { phase in
+                                                        switch phase {
+                                                        case .success(let image):
+                                                            image
+                                                                .resizable()
+                                                                .scaledToFill()
+                                                        default:
+                                                            ZStack {
+                                                                Rectangle()
+                                                                    .fill(.jhBorder)
+                                                                    .aspectRatio(contentMode: .fit)
+                                                                Image(systemName: "music.note")
+                                                                    .opacity(0.5)
+                                                            }
                                                         }
                                                     }
-                                                }
-                                                .frame(width: 48, height: 48)
-                                                .clipShape(.rect(cornerRadius: 4))
+                                                    .frame(width: 48, height: 48)
+                                                    .clipShape(.rect(cornerRadius: 4))
 
-                                                VStack(alignment: .leading, spacing: 0) {
-                                                    Spacer(minLength: 0)
-                                                    Text(option.title)
-                                                        .lineLimit(1)
-                                                        .truncationMode(.tail)
-                                                        .bold()
-                                                    Spacer(minLength: 0)
-                                                    if !option.artist.isEmpty {
-                                                        Text(option.artist)
+                                                    VStack(alignment: .leading, spacing: 0) {
+                                                        Spacer(minLength: 0)
+                                                        Text(option.title)
                                                             .lineLimit(1)
                                                             .truncationMode(.tail)
+                                                            .bold()
                                                         Spacer(minLength: 0)
+                                                        if !option.artist.isEmpty {
+                                                            Text(option.artist)
+                                                                .lineLimit(1)
+                                                                .truncationMode(.tail)
+                                                            Spacer(minLength: 0)
+                                                        }
+                                                        if !option.album.isEmpty {
+                                                            Text(option.album)
+                                                                .lineLimit(1)
+                                                                .truncationMode(.tail)
+                                                                .italic()
+                                                            Spacer(minLength: 0)
+                                                        }
                                                     }
-                                                    if !option.album.isEmpty {
-                                                        Text(option.album)
-                                                            .lineLimit(1)
-                                                            .truncationMode(.tail)
-                                                            .italic()
-                                                        Spacer(minLength: 0)
-                                                    }
+                                                    .font(.caption)
+                                                    .foregroundColor(Color("JHForegroundColor"))
                                                 }
-                                                .font(.caption)
-                                                .foregroundColor(Color("JHForegroundColor"))
                                             }
+                                            .listRowSeparatorTint(Color("JHBorderColor"))
+                                            .listRowBackground(Color("JHBackgroundColor3"))
                                         }
-                                        .listRowSeparatorTint(Color("JHBorderColor"))
-                                        .listRowBackground(Color("JHBackgroundColor3"))
                                     }
-                                }
-                                .listStyle(.plain)
-                                .tintIndicator()
-                                .frame(maxHeight: 200)
-                                .background(Color("JHBackgroundColor3"))
-                                .clipShape(.rect(
-                                    bottomLeadingRadius: 8,
-                                    bottomTrailingRadius: 8,
-                                ))
-                                .overlay {
-                                    UnevenRoundedRectangle(cornerRadii: .init(
-                                        bottomLeading: 8,
-                                        bottomTrailing: 8,
+                                    .listStyle(.plain)
+                                    .tintIndicator()
+                                    .frame(maxHeight: 200)
+                                    .background(Color("JHBackgroundColor3"))
+                                    .clipShape(.rect(
+                                        bottomLeadingRadius: 8,
+                                        bottomTrailingRadius: 8,
                                     ))
-                                    .strokeBorder(Color("JHBorderColor"), lineWidth: 1)
+                                    .overlay {
+                                        UnevenRoundedRectangle(cornerRadii: .init(
+                                            bottomLeading: 8,
+                                            bottomTrailing: 8,
+                                        ))
+                                        .strokeBorder(Color("JHBorderColor"), lineWidth: 1)
+                                    }
+                                    .padding(.bottom, -200)
+                                    .offset(y: 30)
+                                    .shadow(color: .black.opacity(0.25), radius: 30, y: 30)
+                                    .ignoresSafeArea()
                                 }
-                                .padding(.bottom, -200)
-                                .offset(y: 30)
-                                .shadow(color: .black.opacity(0.25), radius: 30, y: 30)
-                                .ignoresSafeArea()
                             }
-                        }
-                        .zIndex(1)
-                        ErrorMessageView(error: songError)
+                            .zIndex(1)
+                            ErrorMessageView(error: songError)
 
-                        TextEditor(text: $message)
-                            .disabled(radioShowType == .podcast)
-                            .accessibilityLabel("interact.message")
-                            .focused($messageFocused)
-                            .padding(5)
-                            .frame(height: 135)
-                            .scrollContentBackground(.hidden)
-                            .background(Color("JHBackgroundColor3"))
-                            .clipShape(.rect(cornerRadius: 8))
-                            .overlay {
-                                ZStack(alignment: .topLeading) {
-                                    RoundedRectangle(cornerRadius: 8)
-                                        .strokeBorder(resolveBorderColor(messageError), lineWidth: 1)
-                                    if message.isEmpty {
-                                        Text("interact.message")
-                                            .offset(x: 10, y: 13)
-                                            .opacity(0.25)
+                            TextEditor(text: $message)
+                                .disabled(radioShowType == .podcast)
+                                .accessibilityLabel("interact.message")
+                                .focused($messageFocused)
+                                .padding(5)
+                                .frame(height: 135)
+                                .scrollContentBackground(.hidden)
+                                .background(Color("JHBackgroundColor3"))
+                                .clipShape(.rect(cornerRadius: 8))
+                                .overlay {
+                                    ZStack(alignment: .topLeading) {
+                                        RoundedRectangle(cornerRadius: 8)
+                                            .strokeBorder(resolveBorderColor(messageError), lineWidth: 1)
+                                        if message.isEmpty {
+                                            Text("interact.message")
+                                                .offset(x: 10, y: 13)
+                                                .opacity(0.25)
+                                        }
                                     }
                                 }
+                                .padding(.top, 20)
+                                .onChange(of: message) { _, _ in
+                                    if !(messageError?.isEmpty ?? true) {
+                                        let _ = messageValidate()
+                                    }
+                                }
+                                .onChange(of: messageFocused) { _, newValue in
+                                    if !newValue {
+                                        let _ = messageValidate()
+                                    }
+                                }
+                            ErrorMessageView(error: messageError)
+
+                            Button("interact.send") {
+                                let messageValid = messageValidate()
+                                if !messageValid {
+                                    messageFocused = true
+                                }
+
+                                let songValid = songValidate()
+                                if !songValid {
+                                    songFocused = true
+                                }
+
+                                let nameValid = nameValidate()
+                                if !nameValid {
+                                    nameFocused = true
+                                }
+
+                                if nameValid && songValid && messageValid {
+                                    makeSongRequest()
+                                }
                             }
+                            .disabled(isMakingSongRequest)
+                            .alert(
+                                responseStatus.success ? "success" : "error",
+                                isPresented: $isDone,
+                                presenting: responseStatus,
+                            ) { details in
+                                Button("ok") {
+                                    if details.success {
+                                        dismiss()
+                                        name = ""
+                                        nameError = nil
+                                        song = ""
+                                        songFile = ""
+                                        songError = nil
+                                        message = ""
+                                        messageError = nil
+                                    }
+                                }
+                            } message: { details in
+                                Text(details.message)
+                            }
+                            .buttonStyle(.glassProminent)
+                            .foregroundStyle(.white)
+                            .controlSize(.extraLarge)
                             .padding(.top, 20)
-                            .onChange(of: message) { _, _ in
-                                if !(messageError?.isEmpty ?? true) {
-                                    let _ = messageValidate()
-                                }
-                            }
-                            .onChange(of: messageFocused) { _, newValue in
-                                if !newValue {
-                                    let _ = messageValidate()
-                                }
-                            }
-                        ErrorMessageView(error: messageError)
 
-                        Button("interact.send") {
-                            let messageValid = messageValidate()
-                            if !messageValid {
-                                messageFocused = true
-                            }
-
-                            let songValid = songValidate()
-                            if !songValid {
-                                songFocused = true
-                            }
-
-                            let nameValid = nameValidate()
-                            if !nameValid {
-                                nameFocused = true
-                            }
-
-                            if nameValid && songValid && messageValid {
-                                makeSongRequest()
-                            }
+                            Spacer()
                         }
-                        .disabled(isMakingSongRequest)
-                        .alert(item: $responseStatus) { status in
-                            Alert(
-                                title: Text(status.title),
-                                message: Text(status.message),
-                                dismissButton: .default(Text("ok"))
-                            )
-                        }
-                        .buttonStyle(.glassProminent)
-                        .foregroundStyle(.white)
-                        .controlSize(.extraLarge)
-                        .padding(.top, 20)
-                        
-                        Spacer()
+
+                        Rectangle()
+                            .opacity(0)
+                            .frame(height: 1)
                     }
-
-                    Rectangle()
-                        .opacity(0)
-                        .frame(height: 1)
+                    .frame(minHeight: geometry.size.height)
+                    .padding(.horizontal, 20)
+                    .hideKeyboardOnTap()
+                    .redacted(reason: isFetchingSongs ? .placeholder : [])
                 }
-                .frame(minHeight: geometry.size.height)
-                .padding(.horizontal, 20)
-                .hideKeyboardOnTap()
-                .redacted(reason: isFetchingSongs ? .placeholder : [])
+                .tintIndicator()
+                .background(Color("JHBackgroundColor2"))
+                .navigationTitle("interact")
+                .navigationBarTitleDisplayMode(.inline)
+                .scrollDismissesKeyboard(.interactively)
             }
-            .tintIndicator()
-            .background(Color("JHBackgroundColor2"))
-            .logoNavigationBar()
-            .navigationTitle("interact")
-            .scrollDismissesKeyboard(.interactively)
-        }
-        .opacity(isFetchingSongs && isAnimating ? 0.5 : 1.0)
-        .task {
-            radioShowType = MetadataFetcher.currentData?.program.type ?? .playlist
+            .opacity(isFetchingSongs && isAnimating ? 0.5 : 1.0)
+            .task {
+                radioShowType = MetadataFetcher.currentData?.program.type ?? .playlist
 
-            if isPlaylist {
-                isFetchingSongs = true
-                SongsFetcher.fetch()
-                return
+                if isPlaylist {
+                    isFetchingSongs = true
+                    SongsFetcher.fetch()
+                    return
+                }
+
+                isFetchingSongs = false
             }
-
-            isFetchingSongs = false
-        }
-        .onAppear {
-            if isFetchingSongs {
-                withAnimation(.easeInOut(duration: 1.0).repeatForever(autoreverses: true)) {
-                    isAnimating = true
+            .onAppear {
+                if isFetchingSongs {
+                    withAnimation(.easeInOut(duration: 1.0).repeatForever(autoreverses: true)) {
+                        isAnimating = true
+                    }
                 }
             }
-        }
-        .onReceive(songsPublisher) { notification in
-            options = notification.userInfo?["songs"] as? [Song] ?? []
-            isFetchingSongs = false
+            .onReceive(songsPublisher) { notification in
+                options = notification.userInfo?["songs"] as? [Song] ?? []
+                isFetchingSongs = false
+            }
         }
     }
 }
@@ -473,5 +485,4 @@ struct ErrorMessageView: View {
                 WebPageView(url: url)
             }
     }
-    .environment(router)
 }

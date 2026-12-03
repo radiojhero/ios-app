@@ -1,3 +1,4 @@
+import Combine
 import Foundation
 
 func getImage(_ sizes: [Metadata.ImageSize]?) -> URL {
@@ -53,8 +54,8 @@ struct Metadata: Codable {
         var cover: [ImageSize]?
     }
 
-    struct SongLyricVerse: Codable {
-        var id: String?
+    struct SongLyricVerse: Codable, Identifiable {
+        var id: String
         var startTime: Int64
         var endTime: Int64
         var text: String
@@ -68,6 +69,11 @@ struct Metadata: Codable {
     var current_song_lyrics: [SongLyricVerse]?
 }
 // swiftlint:enable identifier_name
+
+class MetadataObject: ObservableObject {
+    @Published
+    var data: Metadata? = nil
+}
 
 class MetadataFetcher {
     static var currentData: Metadata? {

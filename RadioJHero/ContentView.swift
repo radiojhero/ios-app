@@ -2,7 +2,6 @@ import SwiftUI
 
 enum AppTab {
     case now
-    case interact
     case posts
     case settings
     case search
@@ -17,8 +16,6 @@ struct ContentView: View {
 
     @State
     private var nowRouter = NavigationRouter()
-    @State
-    private var interactRouter = NavigationRouter()
     @State
     private var postsRouter = NavigationRouter()
     @State
@@ -36,15 +33,6 @@ struct ContentView: View {
                         }
                 }
                 .environment(nowRouter)
-            }
-            Tab("interact", systemImage: "bubble.right", value: .interact) {
-                NavigationStack(path: $interactRouter.path) {
-                    InteractView()
-                        .navigationDestination(for: URL.self) { url in
-                            WebPageView(url: url)
-                        }
-                }
-                .environment(interactRouter)
             }
             Tab("posts", systemImage: "newspaper", value: .posts) {
                 NavigationStack(path: $postsRouter.path) {
@@ -77,7 +65,6 @@ struct ContentView: View {
         .onOpenURL { url in
             switch selectedTab {
             case .now: nowRouter.navigate(to: url)
-            case .interact: interactRouter.navigate(to: url)
             case .posts: postsRouter.navigate(to: url)
             case .settings: settingsRouter.navigate(to: url)
             case .search: searchRouter.navigate(to: url)
@@ -94,5 +81,13 @@ struct ContentView: View {
 }
 
 #Preview {
+    let metadataObject = MetadataObject()
+
+    let metadataPublisher = NotificationCenter.default.publisher(for: .metadataFetched)
+
     ContentView()
+        .onReceive(metadataPublisher) { notification in
+            metadataObject.data = notification.userInfo?["metadata"] as? Metadata
+        }
+        .environmentObject(metadataObject)
 }

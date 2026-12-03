@@ -1,13 +1,13 @@
 {
-  "originHash" : "a72fe451468cb5023ce255ab354e23d8a016c8aa0816028e16034a8323a7c8f1",
+  "originHash" : "19e0c38bdea41970d9299094920dc6979c67dfa20e249fc29c65bef2c1c44e9b",
   "pins" : [
     {
       "identity" : "algoliasearch-client-swift",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/algolia/algoliasearch-client-swift",
       "state" : {
-        "revision" : "f90d166aa0309724962e82e66c64c714f4ea90a5",
-        "version" : "9.46.3"
+        "revision" : "a25af2234371876ed5bf287a861e34f926ee88ff",
+        "version" : "9.55.0"
       }
     },
     {
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/OneSignal/OneSignal-XCFramework",
       "state" : {
-        "revision" : "e05f7193577ddf57f6bfe57776a56a16081db2e5",
-        "version" : "5.5.5"
+        "revision" : "f49b88ed897d9eb884bd747b6a7c1fea40406692",
+        "version" : "5.8.1"
       }
     },
     {
@@ -24,8 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/getsentry/sentry-cocoa",
       "state" : {
-        "revision" : "afa7510e05b99f35c1febe47566bfd868fa53fb9",
-        "version" : "9.23.0"
+        "revision" : "4e1e4ba9ce329f91ad6bfb63bab6da576a3f348c",
+        "version" : "9.32.0"
       }
     },
     {
@@ -33,8 +33,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/siteline/swiftui-introspect",
       "state" : {
-        "revision" : "26986a57e31c813f98262ddb62d4b07d40008535",
-        "version" : "26.0.1"
+        "revision" : "a2b5e92c15dbfe009b48df15cb830e868c723ed4",
+        "version" : "27.2.0"
       }
     }
   ],

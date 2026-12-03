@@ -19,24 +19,27 @@ struct SearchView: View {
     private var page = 0
 
     var body: some View {
-        List {
-            Group {
-                if isSearching {
-                    Text("search.results_blurb \(0) \(0)")
-                        .font(.caption)
-                        .padding(.horizontal, 15)
-                        .redacted(reason: .placeholder)
+        ScrollView {
+            if isSearching {
+                Text("search.results_blurb \(0) \(0)")
+                    .font(.caption)
+                    .padding(.horizontal, 15)
+                    .redacted(reason: .placeholder)
+            } else if let results = results {
+                let hitCount = results.nbHits ?? 0
+                let processingTime = results.processingTimeMS ?? 0
 
+                Text("search.results_blurb \(hitCount) \(processingTime)")
+                    .font(.caption)
+                    .padding(.horizontal, 15)
+            }
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 320))], alignment: .leading) {
+                if isSearching {
                     ForEach(0..<60) { _ in
                         PostItemView(isLoading: true)
                     }
                 } else if let results = results {
                     let hitCount = results.nbHits ?? 0
-                    let processingTime = results.processingTimeMS ?? 0
-
-                    Text("search.results_blurb \(hitCount) \(processingTime)")
-                        .font(.caption)
-                        .padding(.horizontal, 15)
 
                     ForEach(results.hits, id: \.objectID) { hit in
                         HitButton(hit: hit) {
@@ -62,11 +65,7 @@ struct SearchView: View {
                     }
                 }
             }
-            .listRowSeparator(.hidden)
-            .listRowInsets(EdgeInsets())
-            .listRowBackground(Color("JHBackgroundColor"))
         }
-        .listStyle(.plain)
         .tintIndicator()
         .background(Color("JHBackgroundColor"))
         .logoNavigationBar()
@@ -113,14 +112,19 @@ fileprivate struct HitButton: View {
     }
 
     var body: some View {
-        Button (action: action) {
-            let title = extractHighlight(hit.highlightResult!["title"]!)
-            let subtitle = extractSnippet(hit.snippetResult!["body"]!)
-            let category = hit.additionalProperties["category"]?.value as! String
-            let image = URL(string: hit.additionalProperties["cover"]?.value as? String ?? "about:blank")!
+        let title = extractHighlight(hit.highlightResult!["title"]!)
+        let subtitle = extractSnippet(hit.snippetResult!["body"]!)
+        let category = hit.additionalProperties["category"]?.value as! String
+        let image = URL(string: hit.additionalProperties["cover"]?.value as? String ?? "about:blank")!
 
-            PostItemView(title: title, subtitle: subtitle, category: category, date: "", image: image)
-        }
+        PostItemView(
+            title: title,
+            subtitle: subtitle,
+            category: category,
+            date: "",
+            image: image,
+        )
+        .onTapGesture(perform: action)
     }
 }
 

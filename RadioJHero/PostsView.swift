@@ -16,24 +16,23 @@ struct PostsView: View {
     }
 
     var body: some View {
-        List {
-            Group {
+        ScrollView {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 320))], alignment: .leading) {
                 if posts.count == 0 {
                     ForEach(0..<60) { _ in
                         PostItemView(isLoading: true)
                     }
                 } else {
                     ForEach(posts) { post in
-                        Button {
+                        PostItemView(
+                            title: post.title.parsePmDoc(),
+                            subtitle: post.subtitle.parsePmDoc(),
+                            category: post.category,
+                            date: formatter.string(from: post.date),
+                            image: post.coverImage,
+                        )
+                        .onTapGesture {
                             router.navigate(to: post.link)
-                        } label: {
-                            PostItemView(
-                                title: post.title.parsePmDoc(),
-                                subtitle: post.subtitle.parsePmDoc(),
-                                category: post.category,
-                                date: formatter.string(from: post.date),
-                                image: post.coverImage,
-                            )
                         }
                     }
                 }
@@ -49,12 +48,8 @@ struct PostsView: View {
                         }
                     }
             }
-            .listRowSeparator(.hidden)
-            .listRowInsets(EdgeInsets())
-            .listRowBackground(Color("JHBackgroundColor"))
         }
-        .disabled(posts.count == 0)
-        .listStyle(.plain)
+        .scrollDisabled(posts.count == 0)
         .tintIndicator()
         .background(Color("JHBackgroundColor"))
         .logoNavigationBar()
@@ -67,6 +62,9 @@ struct PostsView: View {
                     self.posts = posts
                 }
             }
+        }
+        .onAppear {
+            UIRefreshControl.appearance().tintColor = UIColor(named: "AccentColor")
         }
         .tint(.accentColor)
         .task {

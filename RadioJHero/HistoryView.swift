@@ -3,15 +3,18 @@ import SwiftUI
 
 struct HistoryView: View {
     private let metadataPublisher = NotificationCenter.default.publisher(for: .metadataFetched)
+
+    @EnvironmentObject
+    private var metadataObject: MetadataObject
+
+    private var metadata: Metadata? { metadataObject.data }
+
     private var formatter: DateFormatter {
         let formatter = DateFormatter()
         formatter.locale = getLocale()
         formatter.setLocalizedDateFormatFromTemplate("jmm")
         return formatter
     }
-
-    @State
-    private var metadata: Metadata? = nil
 
     private var songs: ArraySlice<Metadata.SongEntry> { (metadata?.song_history ?? []).dropFirst(1) }
 
@@ -74,16 +77,18 @@ struct HistoryView: View {
             }
             .navigationTitle("now.history")
             .navigationBarTitleDisplayMode(.inline)
-            .task {
-                metadata = MetadataFetcher.currentData
-            }
-            .onReceive(metadataPublisher) { notification in
-                metadata = notification.userInfo?["metadata"] as? Metadata
-            }
         }
     }
 }
 
 #Preview {
+    let metadataObject = MetadataObject()
+
+    let metadataPublisher = NotificationCenter.default.publisher(for: .metadataFetched)
+
     HistoryView()
+        .onReceive(metadataPublisher) { notification in
+            metadataObject.data = notification.userInfo?["metadata"] as? Metadata
+        }
+        .environmentObject(metadataObject)
 }

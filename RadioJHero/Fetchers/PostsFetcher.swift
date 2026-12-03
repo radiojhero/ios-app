@@ -1,11 +1,3 @@
-//
-//  PostFetcher.swift
-//  RadioJHero
-//
-//  Created by Armando Meziat on 03/08/20.
-//  Copyright © 2020 Rádio J-Hero. All rights reserved.
-//
-
 import Foundation
 
 struct PostsData: Codable {

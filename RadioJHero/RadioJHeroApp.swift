@@ -5,6 +5,8 @@ import Sentry
 
 @main
 struct RadioJHeroApp: App {
+    private let metadataPublisher = NotificationCenter.default.publisher(for: .metadataFetched)
+
     @AppStorage("stream")
     private var stream: StreamingMode = .full
 
@@ -45,8 +47,14 @@ struct RadioJHeroApp: App {
     }
 
     var body: some Scene {
+        let metadataObject = MetadataObject()
+
         WindowGroup {
             ContentView()
+                .onReceive(metadataPublisher) { notification in
+                    metadataObject.data = notification.userInfo?["metadata"] as? Metadata
+                }
+                .environmentObject(metadataObject)
         }
     }
 }

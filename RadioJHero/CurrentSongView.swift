@@ -1,42 +1,16 @@
 import SwiftUI
 
 struct CurrentSongView: View {
-    private let metadataPublisher = NotificationCenter.default.publisher(for: .metadataFetched)
+    @EnvironmentObject
+    private var metadataObject: MetadataObject
 
-    @State
-    private var noMetadata = true
+    private var hasMetadata: Bool { metadataObject.data != nil }
 
-    @State
-    private var songTitle = "Song Title Placeholder"
-
-    @State
-    private var songArtist = "Song Artist Placeholder"
-
-    @State
-    private var songAlbum = "Song Album Placeholder"
-
-    @State
-    private var songRequestedBy = ""
-
-    @State
-    private var songCover = getImage([])
-
-    private func setMetadata(_ metadata: Metadata?) {
-        guard let song = metadata?.song_history.first else {
-            return
-        }
-
-        noMetadata = false
-        songTitle = song.title
-        songArtist = song.artist
-        songAlbum = song.album
-        songRequestedBy = song.requested_by ?? ""
-        songCover = getImage(song.cover)
-    }
+    private var song: Metadata.SongEntry? { metadataObject.data?.song_history.first }
 
     var body: some View {
         HStack(spacing: 10) {
-            AsyncImage(url: songCover) { phase in
+            AsyncImage(url: getImage(song?.cover)) { phase in
                 switch phase {
                 case .success(let image):
                     image
@@ -47,7 +21,7 @@ struct CurrentSongView: View {
                         Rectangle()
                             .fill(.jhBorder)
                             .aspectRatio(contentMode: .fit)
-                        if !noMetadata {
+                        if hasMetadata {
                             Image(systemName: "music.note")
                                 .opacity(0.5)
                                 .font(.title)
@@ -61,23 +35,23 @@ struct CurrentSongView: View {
             VStack(alignment: .leading, spacing: 0) {
                 Spacer(minLength: 0)
 
-                Text(verbatim: songTitle)
+                Text(verbatim: song?.title ?? "Song Title Placeholder")
                     .font(.subheadline)
                     .bold()
                     .marquee()
 
                 Spacer(minLength: 0)
 
-                if noMetadata || !songArtist.isEmpty {
-                    Text(verbatim: songArtist)
+                if !hasMetadata || !(song?.artist ?? "").isEmpty {
+                    Text(verbatim: song?.artist ?? "Song Artist Placeholder")
                         .font(.subheadline)
                         .marquee()
 
                     Spacer(minLength: 0)
                 }
 
-                if noMetadata || !songAlbum.isEmpty {
-                    Text(verbatim: songAlbum)
+                if !hasMetadata || !(song?.album ?? "").isEmpty {
+                    Text(verbatim: song?.album ?? "Song Album Placeholder")
                         .font(.subheadline)
                         .italic()
                         .marquee()
@@ -85,8 +59,8 @@ struct CurrentSongView: View {
                     Spacer(minLength: 0)
                 }
 
-                if !songRequestedBy.isEmpty {
-                    Text("now.requested_by \(songRequestedBy)")
+                if !(song?.requested_by ?? "").isEmpty {
+                    Text("now.requested_by \(song?.requested_by ?? "")")
                         .font(.caption)
                         .marquee()
 
@@ -95,15 +69,17 @@ struct CurrentSongView: View {
             }
         }
         .frame(height: 65)
-        .task {
-            setMetadata(MetadataFetcher.currentData)
-        }
-        .onReceive(metadataPublisher) { notification in
-            setMetadata(notification.userInfo?["metadata"] as? Metadata)
-        }
     }
 }
 
 #Preview {
+    let metadataObject = MetadataObject()
+
+    let metadataPublisher = NotificationCenter.default.publisher(for: .metadataFetched)
+
     CurrentSongView()
+        .onReceive(metadataPublisher) { notification in
+            metadataObject.data = notification.userInfo?["metadata"] as? Metadata
+        }
+        .environmentObject(metadataObject)
 }

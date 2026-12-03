@@ -1,16 +1,32 @@
 import SwiftUI
 
 struct NowView: View {
-    private let metadataPublisher = NotificationCenter.default.publisher(for: .metadataFetched)
+    var body: some View {
+        ArrangementView {
+            NowViewInner()
+        } secondary: {
+            LyricsView(expanded: true)
+                .frame(maxWidth: .infinity)
+        }
+        .background(Color("JHBackgroundColor"))
+        .arrangementViewStyle(.split.axes(.horizontal))
+    }
+}
+
+fileprivate struct NowViewInner: View {
     private let streamingStartedPublisher = NotificationCenter.default.publisher(for: .streamingStarted)
     private let streamingStoppedPublisher = NotificationCenter.default.publisher(for: .streamingStopped)
-    
+
     @AppStorage("appearance")
     private var appearance: AppearanceMode = .system
-    
-    @State
-    private var metadata: Metadata? = nil
-    
+
+    @EnvironmentObject
+    private var metadataObject: MetadataObject
+
+    private var metadata: Metadata? { metadataObject.data }
+
+    private var hasMetadata: Bool { metadata != nil }
+
     private let timeFormatter = {
         var formatter = DateComponentsFormatter()
         formatter.unitsStyle = .positional
@@ -18,9 +34,6 @@ struct NowView: View {
         formatter.zeroFormattingBehavior = [.pad]
         return formatter
     }()
-
-    @State
-    private var lastUpdatedAt: TimeInterval = -.infinity
 
     @State
     private var currentProgress = 0.0
@@ -32,6 +45,9 @@ struct NowView: View {
     private var playButtonIcon = "play.fill"
 
     @State
+    private var isDisplayingInteract = false
+
+    @State
     private var isDisplayingLyrics = false
 
     @State
@@ -39,6 +55,9 @@ struct NowView: View {
 
     @Environment(NavigationRouter.self)
     private var router
+
+    @Environment(\.splitArrangementAxis)
+    private var splitAxis
 
     private func buildSecondaryRow() -> String {
         var djText = metadata?.program.djs.first?.name ?? ""
@@ -51,9 +70,12 @@ struct NowView: View {
         return "\(djText) · \(metadata?.program.genre ?? "")"
     }
 
-    var body: some View {
-        let noMetadata = metadata == nil
+    private func pr<T>(_ x: T) -> T {
+        print(x)
+        return x
+    }
 
+    var body: some View {
         ScrollView {
             VStack(spacing: 10) {
                 Text("now.blurb")
@@ -125,29 +147,27 @@ struct NowView: View {
                             startPoint: .top,
                             endPoint: .bottom
                         )
-                        .opacity(noMetadata ? 0.25 : 1)
+                        .opacity(hasMetadata ? 1 : 0.25)
                     }
                 }
                 .clipShape(.rect(cornerRadius: 10))
 
-                HStack {
-                    Button(StreamingFetcher.isRunning ? "now.pause" : "now.play", systemImage: playButtonIcon) {
-                        StreamingFetcher.toggle()
-                    }
-                    .font(.largeTitle)
-                    .labelStyle(.iconOnly)
-                    .buttonStyle(.glassProminent)
-                    .foregroundStyle(.white)
-                    .controlSize(.extraLarge)
-                    .buttonBorderShape(.circle)
-                    .onReceive(streamingStartedPublisher) { _ in
-                        playButtonIcon = "pause.fill"
-                    }
-                    .onReceive(streamingStoppedPublisher) { _ in
-                        playButtonIcon = "play.fill"
-                    }
+                Button(StreamingFetcher.isRunning ? "now.pause" : "now.play", systemImage: playButtonIcon) {
+                    StreamingFetcher.toggle()
                 }
-                .foregroundStyle(Color.accentColor)
+                .disabled(!hasMetadata)
+                .font(.largeTitle)
+                .labelStyle(.iconOnly)
+                .buttonStyle(.glassProminent)
+                .foregroundStyle(.white)
+                .controlSize(.extraLarge)
+                .buttonBorderShape(.circle)
+                .onReceive(streamingStartedPublisher) { _ in
+                    playButtonIcon = "pause.fill"
+                }
+                .onReceive(streamingStoppedPublisher) { _ in
+                    playButtonIcon = "play.fill"
+                }
 
                 CurrentSongView()
 
@@ -159,13 +179,12 @@ struct NowView: View {
                     let startTime = song?.start_time ?? 0
 
                     let currentProgress = TimeInterval((currentTime - startTime) / 1000)
-                    let songProgress = noMetadata && duration == .infinity
-                    ? 0
-                    : min(duration, currentProgress + context.date.timeIntervalSince1970 - lastUpdatedAt)
+                    let offset = currentProgress + context.date.timeIntervalSince1970 - TimeInterval(currentTime / 1000)
+                    let songProgress = !hasMetadata && duration == .infinity ? 0 : min(duration, offset)
 
                     let formattedProgress = timeFormatter.string(from: songProgress) ?? ""
                     let formattedDuration = duration == .infinity
-                    ? noMetadata
+                    ? !hasMetadata
                     ? "00:00"
                     : NSLocalizedString("now.live", comment: "")
                     : (timeFormatter.string(from: duration) ?? "")
@@ -176,8 +195,8 @@ struct NowView: View {
                             .monospacedDigit()
 
                         ProgressView(
-                            value: noMetadata || duration == .infinity ? 0 : songProgress,
-                            total: noMetadata ? 1 : TimeInterval(song?.duration ?? 1) / 1000,
+                            value: !hasMetadata || duration == .infinity ? 0 : songProgress,
+                            total: hasMetadata ? TimeInterval(song?.duration ?? 1) / 1000 : 1,
                         )
                         .progressViewStyle(.linear)
                         .tint(.accentColor)
@@ -193,35 +212,36 @@ struct NowView: View {
                     .multilineTextAlignment(.center)
             }
             .containerRelativeFrame(.horizontal) { length, _ in length * 0.75 }
-            .opacity(noMetadata && isAnimating ? 0.5 : 1.0)
-            .disabled(noMetadata)
+            .opacity(!hasMetadata && isAnimating ? 0.5 : 1.0)
             .onAppear {
-                if noMetadata {
+                if hasMetadata {
+                    isAnimating = false
+                } else {
                     withAnimation(.easeInOut(duration: 1.0).repeatForever(autoreverses: true)) {
                         isAnimating = true
                     }
                 }
-            }
-            .onReceive(metadataPublisher) { notification in
-                metadata = notification.userInfo?["metadata"] as? Metadata
-                isAnimating = false
-                lastUpdatedAt = Date().timeIntervalSince1970
             }
 
             Rectangle()
                 .opacity(0)
                 .frame(height: 15)
         }
-        .redacted(reason: noMetadata ? .placeholder : [])
+        .redacted(reason: hasMetadata ? [] : .placeholder)
         .tintIndicator()
         .background(Color("JHBackgroundColor"))
         .logoNavigationBar()
         .navigationTitle("now")
         .toolbar {
-            if !noMetadata {
+            if hasMetadata {
+                Button("interact", systemImage: "bubble.right") {
+                    isDisplayingInteract.toggle()
+                }
                 Menu("now.more", systemImage: "ellipsis") {
-                    Button("now.lyrics", systemImage: "quote.bubble") {
-                        isDisplayingLyrics.toggle()
+                    if splitAxis == .vertical {
+                        Button("now.lyrics", systemImage: "quote.bubble") {
+                            isDisplayingLyrics.toggle()
+                        }
                     }
                     Button("now.history", systemImage: "clock.arrow.trianglehead.counterclockwise.rotate.90") {
                         isDisplayingHistory.toggle()
@@ -230,9 +250,13 @@ struct NowView: View {
                         router.navigate(to: URL(string: ConfigFetcher.getConfig("scheduleUrl") as! String)!)
                     }
                 }
+                .sheet(isPresented: $isDisplayingInteract) {
+                    InteractView()
+                        .presentationDetents([.large])
+                }
                 .sheet(isPresented: $isDisplayingLyrics) {
                     LyricsView()
-                        .presentationDetents([.medium, .large])
+                        .presentationDetents([.large])
                 }
                 .sheet(isPresented: $isDisplayingHistory) {
                     HistoryView()
@@ -247,6 +271,9 @@ struct NowView: View {
     @Previewable
     @State
     var router = NavigationRouter()
+    let metadataObject = MetadataObject()
+
+    let metadataPublisher = NotificationCenter.default.publisher(for: .metadataFetched)
 
     NavigationStack(path: $router.path) {
         NowView()
@@ -255,4 +282,8 @@ struct NowView: View {
             }
     }
     .environment(router)
+    .onReceive(metadataPublisher) { notification in
+        metadataObject.data = notification.userInfo?["metadata"] as? Metadata
+    }
+    .environmentObject(metadataObject)
 }
