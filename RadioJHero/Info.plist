@@ -8,5 +8,14 @@
 		<string>audio</string>
 		<string>remote-notification</string>
 	</array>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>JHBackgroundColor</string>
+		<key>UIImageName</key>
+		<string>LogoBig</string>
+		<key>UIImageRespectsSafeAreaInsets</key>
+		<true/>
+	</dict>
 </dict>
 </plist>
