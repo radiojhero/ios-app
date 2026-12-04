@@ -173,13 +173,13 @@ fileprivate struct NowViewInner: View {
 
                 TimelineView(.animation) { context in
                     let song = metadata?.song_history.first
-                    let duration = song?.duration == nil ? .infinity : TimeInterval((song?.duration ?? -1) / 1000)
+                    let duration = song?.duration == nil ? .infinity : TimeInterval(song?.duration ?? -1) / 1000
 
                     let currentTime = metadata?.current_time ?? 0
                     let startTime = song?.start_time ?? 0
 
                     let currentProgress = TimeInterval((currentTime - startTime) / 1000)
-                    let offset = currentProgress + context.date.timeIntervalSince1970 - TimeInterval(currentTime / 1000)
+                    let offset = currentProgress + context.date.timeIntervalSince1970 - TimeInterval(currentTime) / 1000
                     let songProgress = !hasMetadata && duration == .infinity ? 0 : min(duration, offset)
 
                     let formattedProgress = timeFormatter.string(from: songProgress) ?? ""

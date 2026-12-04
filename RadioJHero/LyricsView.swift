@@ -52,8 +52,8 @@ struct LyricsView: View {
     func adjustScroll(songProgress: TimeInterval, proxy: ScrollViewProxy, animate: Bool = true) {
         for verse in lyrics {
             if currentVerseId != verse.id
-                && TimeInterval(verse.startTime / 1000) <= songProgress
-                && songProgress < TimeInterval(verse.endTime / 1000)
+                && TimeInterval(verse.startTime) / 1000 <= songProgress
+                && songProgress < TimeInterval(verse.endTime) / 1000
             {
                 currentVerseId = verse.id
 
@@ -151,13 +151,13 @@ struct LyricsView: View {
                             }
                             TimelineView(.animation) { context in
                                 let song = metadata?.song_history.first
-                                let duration = song?.duration == nil ? .infinity : TimeInterval((song?.duration ?? -1) / 1000)
+                                let duration = song?.duration == nil ? .infinity : TimeInterval(song?.duration ?? -1) / 1000
 
                                 let currentTime = metadata?.current_time ?? 0
                                 let startTime = song?.start_time ?? 0
 
                                 let currentProgress = TimeInterval((currentTime - startTime) / 1000)
-                                let offset = currentProgress + context.date.timeIntervalSince1970 - TimeInterval(currentTime / 1000)
+                                let offset = currentProgress + context.date.timeIntervalSince1970 - TimeInterval(currentTime) / 1000
                                 let songProgress = !hasMetadata && duration == .infinity ? 0 : min(duration, offset)
 
                                 Image(systemName: "chevron.forward")

@@ -29,7 +29,7 @@ struct HistoryView: View {
                         LazyVStack(alignment: .leading, spacing: 20) {
                             ForEach(songs, id: \.start_time) { song in
                                 HStack {
-                                    Text(formatter.string(from: Date(timeIntervalSince1970: TimeInterval(song.start_time / 1000))))
+                                    Text(formatter.string(from: Date(timeIntervalSince1970: TimeInterval(song.start_time) / 1000)))
                                         .font(.caption2)
                                         .monospacedDigit()
                                         .padding(.vertical, 3)
