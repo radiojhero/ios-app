@@ -24,9 +24,7 @@ class StreamingFetcher {
                 ext = "mp3"
             }
 
-            if MetadataFetcher.isRunning {
-                MetadataFetcher.fetch()
-            }
+            MetadataFetcher.restart()
 
             if isRunning {
                 stop()

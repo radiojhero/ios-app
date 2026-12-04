@@ -13,6 +13,7 @@
 		871D1EE6300B025600E6AAAA /* .swiftlint.yml in Resources */ = {isa = PBXBuildFile; fileRef = 871D1EE0300B025600E6AAAA /* .swiftlint.yml */; };
 		871D1EE7300B025600E6AAAA /* LICENSE.md in Resources */ = {isa = PBXBuildFile; fileRef = 871D1EE2300B025600E6AAAA /* LICENSE.md */; };
 		871D1EE9300B02CC00E6AAAA /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = 871D1EE8300B02CC00E6AAAA /* .gitignore */; };
+		87612D4330C343BB00F92B00 /* EventSource in Frameworks */ = {isa = PBXBuildFile; productRef = 87612D4230C343BB00F92B00 /* EventSource */; };
 		879BB4363013174600E55D1E /* OneSignalNotificationServiceExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 879BB42F3013174600E55D1E /* OneSignalNotificationServiceExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		879BB43F301318A300E55D1E /* OneSignalExtension in Frameworks */ = {isa = PBXBuildFile; productRef = 879BB43E301318A300E55D1E /* OneSignalExtension */; };
 		879BB441301318A300E55D1E /* OneSignalFramework in Frameworks */ = {isa = PBXBuildFile; productRef = 879BB440301318A300E55D1E /* OneSignalFramework */; };
@@ -126,6 +127,7 @@
 				879BB44630140BA500E55D1E /* AlgoliaCore in Frameworks */,
 				879BB44830140BA500E55D1E /* AlgoliaSearch in Frameworks */,
 				879BB441301318A300E55D1E /* OneSignalFramework in Frameworks */,
+				87612D4330C343BB00F92B00 /* EventSource in Frameworks */,
 				87A0F2F1300C4DE100280879 /* SwiftUIIntrospect in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -210,6 +212,7 @@
 				879BB440301318A300E55D1E /* OneSignalFramework */,
 				879BB44530140BA500E55D1E /* AlgoliaCore */,
 				879BB44730140BA500E55D1E /* AlgoliaSearch */,
+				87612D4230C343BB00F92B00 /* EventSource */,
 			);
 			productName = RadioJHero;
 			productReference = 8717AD6E300AFFD30086215E /* RadioJHero.app */;
@@ -324,6 +327,7 @@
 				87A0F2EF300C4DE100280879 /* XCRemoteSwiftPackageReference "swiftui-introspect" */,
 				879BB43D301318A300E55D1E /* XCRemoteSwiftPackageReference "OneSignal-XCFramework" */,
 				879BB44430140BA500E55D1E /* XCRemoteSwiftPackageReference "algoliasearch-client-swift" */,
+				87612D4130C343BB00F92B00 /* XCRemoteSwiftPackageReference "EventSource" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 8717AD6F300AFFD30086215E /* Products */;
@@ -858,6 +862,14 @@
 			traits = (
 			);
 		};
+		87612D4130C343BB00F92B00 /* XCRemoteSwiftPackageReference "EventSource" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/mattt/EventSource.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.6.1;
+			};
+		};
 		879BB43D301318A300E55D1E /* XCRemoteSwiftPackageReference "OneSignal-XCFramework" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/OneSignal/OneSignal-XCFramework";
@@ -885,6 +897,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		87612D4230C343BB00F92B00 /* EventSource */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 87612D4130C343BB00F92B00 /* XCRemoteSwiftPackageReference "EventSource" */;
+			productName = EventSource;
+		};
 		879BB43E301318A300E55D1E /* OneSignalExtension */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 879BB43D301318A300E55D1E /* XCRemoteSwiftPackageReference "OneSignal-XCFramework" */;

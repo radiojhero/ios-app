@@ -1,5 +1,5 @@
 {
-  "originHash" : "19e0c38bdea41970d9299094920dc6979c67dfa20e249fc29c65bef2c1c44e9b",
+  "originHash" : "11b9fff4436eca8e01b0d79bfcf4f3bdf55b48a3bbb73a08be4fd9735f1f7b55",
   "pins" : [
     {
       "identity" : "algoliasearch-client-swift",
@@ -8,6 +8,15 @@
       "state" : {
         "revision" : "a25af2234371876ed5bf287a861e34f926ee88ff",
         "version" : "9.55.0"
+      }
+    },
+    {
+      "identity" : "eventsource",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/mattt/EventSource.git",
+      "state" : {
+        "revision" : "c3c9534a38895f13a6fd929ea18619c97f889631",
+        "version" : "1.6.1"
       }
     },
     {
