@@ -184,9 +184,11 @@ class MetadataFetcher {
 
                     await setData(data)
 
-                    await NotificationCenter.default.post(name: .metadataFetched, object: self, userInfo: [
-                        "metadata": _data!
-                    ])
+                    Task { @MainActor in
+                        NotificationCenter.default.post(name: .metadataFetched, object: self, userInfo: [
+                            "metadata": _data!
+                        ])
+                    }
                 }
 
                 @Sendable

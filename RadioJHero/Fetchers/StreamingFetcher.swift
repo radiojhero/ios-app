@@ -50,13 +50,18 @@ class StreamingFetcher {
             return
         }
 
-        do {
-            try AVAudioSession.sharedInstance().setActive(true)
-        } catch {
-            print("No audio: \(error)")
+        _isRunning = true
+
+        Task {
+            do {
+                let audioSession = AVAudioSession.sharedInstance()
+                try audioSession.setCategory(.playback, mode: .default, policy: .longFormAudio)
+                try await audioSession.activate()
+            } catch {
+                print("No audio: \(error)")
+            }
         }
 
-        _isRunning = true
         player.replaceCurrentItem(with: AVPlayerItem(url: URL(string: ConfigFetcher.getConfig("streamingUrlTemplate") as! String + ext)!))
         player.play()
         setupNowPlaying(MetadataFetcher.currentData)
