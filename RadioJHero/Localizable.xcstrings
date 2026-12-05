@@ -104,22 +104,22 @@
         }
       }
     },
-    "interact.name.required" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preencha este campo."
-          }
-        }
-      }
-    },
     "interact.name.too_short" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Digite pelo menos 3 caracteres."
+          }
+        }
+      }
+    },
+    "interact.required" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preencha este campo."
           }
         }
       }

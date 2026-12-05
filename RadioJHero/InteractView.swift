@@ -22,9 +22,14 @@ struct InteractView: View {
     @FocusState
     private var nameFocused: Bool
 
+    @State
+    private var radioShowType: Metadata.RadioShowType = .playlist
+
+    private var isPlaylist: Bool { radioShowType == .playlist }
+
     private func nameValidate() -> Bool {
         if name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            nameError = String(localized: "interact.name.required")
+            nameError = String(localized: "interact.required")
             return false
         }
 
@@ -68,7 +73,12 @@ struct InteractView: View {
     }
 
     private func songValidate() -> Bool {
-        if (isPlaylist ? songFile.isEmpty : song.isEmpty) && message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+        if isPlaylist && songFile.isEmpty {
+            songError = String(localized: "interact.required")
+            return false
+        }
+
+        if !isPlaylist && song.isEmpty && message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             songError = String(localized: "interact.song.required")
             return false
         }
@@ -86,11 +96,8 @@ struct InteractView: View {
     @FocusState
     private var messageFocused: Bool
 
-    @State
-    private var radioShowType: Metadata.RadioShowType = .playlist
-
     private func messageValidate() -> Bool {
-        if (isPlaylist ? songFile.isEmpty : song.isEmpty) && message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+        if !isPlaylist && song.isEmpty && message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             messageError = String(localized: "interact.message.required")
             return false
         }
@@ -167,8 +174,6 @@ struct InteractView: View {
 
     @Environment(\.dismiss) private var dismiss
 
-    private var isPlaylist: Bool { radioShowType == .playlist }
-
     var body: some View {
         NavigationStack {
             GeometryReader { geometry in
@@ -239,7 +244,9 @@ struct InteractView: View {
                                         if !(songError?.isEmpty ?? true) {
                                             let _ = songValidate()
                                         }
-
+                                        if !isPlaylist && !(messageError?.isEmpty ?? true) {
+                                            let _ = messageValidate()
+                                        }
                                         songDropdownState = max(1, songDropdownState - 1)
 
                                         if songDropdownState < 2 {
@@ -255,6 +262,14 @@ struct InteractView: View {
 
                                         if isPlaylist && songFile.isEmpty {
                                             song = ""
+                                        }
+                                    }
+                                    .onReceive(NotificationCenter.default.publisher(for: UITextField.textDidBeginEditingNotification)) { obj in
+                                        if !isPlaylist {
+                                            return
+                                        }
+                                        if let textField = obj.object as? UITextField {
+                                            textField.selectedTextRange = textField.textRange(from: textField.beginningOfDocument, to: textField.endOfDocument)
                                         }
                                     }
                                 if songDropdownVisible {
@@ -360,6 +375,9 @@ struct InteractView: View {
                                 }
                                 .padding(.top, 20)
                                 .onChange(of: message) { _, _ in
+                                    if !isPlaylist && !(songError?.isEmpty ?? true) {
+                                        let _ = songValidate()
+                                    }
                                     if !(messageError?.isEmpty ?? true) {
                                         let _ = messageValidate()
                                     }
