@@ -41,7 +41,7 @@ fileprivate struct MarqueeViewModifier: ViewModifier {
         Color.clear
             .overlay {
                 HStack(spacing: 0) {
-                    GeometryReader { geo in
+                    GeometryReader { outerGeometry in
                         content
                             .fixedSize()
                             .padding(.horizontal, edgePadding)
@@ -63,7 +63,7 @@ fileprivate struct MarqueeViewModifier: ViewModifier {
                             .background {
                                 Color.clear
                                     .anchorPreference(key: OuterBoundsPreferenceKey.self, value: .bounds) {
-                                        geo[$0]
+                                        outerGeometry[$0]
                                     }
                             }
 
@@ -83,7 +83,7 @@ fileprivate struct MarqueeViewModifier: ViewModifier {
                 .distortionEffect(
                     ShaderLibrary.marquee(.float(time), .float(size.width + spacing)),
                     maxSampleOffset: .zero,
-                    isEnabled: speed > 0 && outerSize.width < size.width
+                    isEnabled: speed > 0 && outerSize.width < size.width && outerSize.width > edgePadding * 2,
                 )
             }
             .frame(height: size.height)
