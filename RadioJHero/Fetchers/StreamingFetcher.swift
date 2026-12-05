@@ -2,9 +2,14 @@ import AVFoundation
 import MediaPlayer
 
 class StreamingFetcher {
+    enum StreamingState {
+        case playing
+        case buffering
+        case paused
+    }
 
-    static var isRunning: Bool {
-        _isRunning
+    static var state: StreamingState {
+        _state
     }
     static var quality: StreamingMode {
         get {
@@ -26,18 +31,19 @@ class StreamingFetcher {
 
             MetadataFetcher.restart()
 
-            if isRunning {
+            if _state != .paused {
                 stop()
                 start()
             }
         }
     }
     private static let player = AVPlayer()
-    private static var _isRunning = false
+    private static var _state = StreamingState.paused
     private static var _quality: StreamingMode = .full
     private static var ext = "mp3"
     private static var albumArt = URL(string: "about:blank")!
     private static var firstTime = true
+    private static var statusObservation: NSKeyValueObservation?
 
     static func start() {
         let audioSession = AVAudioSession.sharedInstance()
@@ -46,6 +52,7 @@ class StreamingFetcher {
             firstTime = false
             registerForNotifications()
             setupRemoteTransportControls()
+            observePlayer()
             do {
                 try audioSession.setCategory(.playback, mode: .default, policy: .longFormAudio)
             } catch {
@@ -53,11 +60,11 @@ class StreamingFetcher {
             }
         }
 
-        guard !_isRunning else {
+        guard _state == .paused else {
             return
         }
 
-        _isRunning = true
+        _state = .buffering
 
         Task {
             do {
@@ -70,8 +77,6 @@ class StreamingFetcher {
         player.replaceCurrentItem(with: AVPlayerItem(url: URL(string: ConfigFetcher.getConfig("streamingUrlTemplate") as! String + ext)!))
         player.play()
         setupNowPlaying(MetadataFetcher.currentData)
-        NotificationCenter.default.post(name: .streamingStarted, object: self)
-        print("Streaming is now playing.")
 
         if UIApplication.shared.applicationState == .background {
             ConfigFetcher.start()
@@ -80,14 +85,13 @@ class StreamingFetcher {
     }
 
     static func stop() {
-        guard _isRunning else {
+        guard _state != .paused else {
             return
         }
 
-        _isRunning = false
+        _state = .paused
+        player.pause()
         player.replaceCurrentItem(with: nil)
-        NotificationCenter.default.post(name: .streamingStopped, object: self)
-        print("Streaming has been paused.")
 
         if UIApplication.shared.applicationState == .background {
             ConfigFetcher.stop()
@@ -96,7 +100,7 @@ class StreamingFetcher {
     }
 
     static func toggle() {
-        _isRunning ? stop() : start()
+        _state == .paused ? start() : stop()
     }
 
     private static func registerForNotifications() {
@@ -138,7 +142,7 @@ class StreamingFetcher {
 
         commandCenter.playCommand.isEnabled = true
         commandCenter.playCommand.addTarget { _ in
-            if !_isRunning {
+            if _state == .paused {
                 start()
                 return .success
             }
@@ -147,11 +151,34 @@ class StreamingFetcher {
 
         commandCenter.pauseCommand.isEnabled = true
         commandCenter.pauseCommand.addTarget { _ in
-            if _isRunning {
+            if _state != .paused {
                 stop()
                 return .success
             }
             return .commandFailed
+        }
+    }
+
+    private static func observePlayer() {
+        statusObservation = player.observe(\.timeControlStatus, options: [.new]) { player, _ in
+            DispatchQueue.main.async {
+                switch player.timeControlStatus {
+                case .playing:
+                    _state = .playing
+                    NotificationCenter.default.post(name: .streamingStarted, object: nil)
+                    print("Streaming is now playing.")
+                case .waitingToPlayAtSpecifiedRate:
+                    _state = .buffering
+                    NotificationCenter.default.post(name: .streamingBuffering, object: nil)
+                    print("Streaming is loading...")
+                case .paused:
+                    _state = .paused
+                    NotificationCenter.default.post(name: .streamingStopped, object: nil)
+                    print("Streaming has been paused.")
+                @unknown default:
+                    break
+                }
+            }
         }
     }
 
@@ -196,5 +223,6 @@ class StreamingFetcher {
 
 extension Notification.Name {
     static let streamingStarted = Notification.Name("com.radiojhero.app.streamingStarted")
+    static let streamingBuffering = Notification.Name("com.radiojhero.app.streamingBuffering")
     static let streamingStopped = Notification.Name("com.radiojhero.app.streamingStopped")
 }

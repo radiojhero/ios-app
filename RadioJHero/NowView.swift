@@ -14,9 +14,6 @@ struct NowView: View {
 }
 
 fileprivate struct NowViewInner: View {
-    private let streamingStartedPublisher = NotificationCenter.default.publisher(for: .streamingStarted)
-    private let streamingStoppedPublisher = NotificationCenter.default.publisher(for: .streamingStopped)
-
     @AppStorage("appearance")
     private var appearance: AppearanceMode = .system
 
@@ -40,9 +37,6 @@ fileprivate struct NowViewInner: View {
 
     @State
     private var isAnimating = false
-
-    @State
-    private var playButtonIcon = "play.fill"
 
     @State
     private var isDisplayingInteract = false
@@ -152,22 +146,14 @@ fileprivate struct NowViewInner: View {
                 }
                 .clipShape(.rect(cornerRadius: 10))
 
-                Button(StreamingFetcher.isRunning ? "now.pause" : "now.play", systemImage: playButtonIcon) {
-                    StreamingFetcher.toggle()
-                }
-                .disabled(!hasMetadata)
-                .font(.largeTitle)
-                .labelStyle(.iconOnly)
-                .buttonStyle(.glassProminent)
-                .foregroundStyle(.white)
-                .controlSize(.extraLarge)
-                .buttonBorderShape(.circle)
-                .onReceive(streamingStartedPublisher) { _ in
-                    playButtonIcon = "pause.fill"
-                }
-                .onReceive(streamingStoppedPublisher) { _ in
-                    playButtonIcon = "play.fill"
-                }
+                PlayButtonView(forceWhite: true)
+                    .frame(width: 75, height: 75)
+                    .disabled(!hasMetadata)
+                    .font(.largeTitle)
+                    .buttonStyle(.glassProminent)
+                    .foregroundStyle(.white)
+                    .controlSize(.extraLarge)
+                    .buttonBorderShape(.circle)
 
                 CurrentSongView()
 

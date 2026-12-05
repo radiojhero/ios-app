@@ -1,9 +1,6 @@
 import SwiftUI
 
 struct AccessoryView: View {
-    private let streamingStartedPublisher = NotificationCenter.default.publisher(for: .streamingStarted)
-    private let streamingStoppedPublisher = NotificationCenter.default.publisher(for: .streamingStopped)
-
     @EnvironmentObject
     private var metadataObject: MetadataObject
 
@@ -13,9 +10,6 @@ struct AccessoryView: View {
     private var hasMetadata: Bool { metadataObject.data != nil }
 
     private var song: Metadata.SongEntry? { metadataObject.data?.song_history.first }
-
-    @State
-    private var playButtonIcon = StreamingFetcher.isRunning ? "pause.fill" : "play.fill"
 
     @State
     private var isDisplayingInteract = false
@@ -72,16 +66,8 @@ struct AccessoryView: View {
                             .presentationDetents([.large])
                     }
                 }
-                Button(StreamingFetcher.isRunning ? "now.pause" : "now.play", systemImage: playButtonIcon) {
-                    StreamingFetcher.toggle()
-                }
-                .labelStyle(.iconOnly)
-                .onReceive(streamingStartedPublisher) { _ in
-                    playButtonIcon = "pause.fill"
-                }
-                .onReceive(streamingStoppedPublisher) { _ in
-                    playButtonIcon = "play.fill"
-                }
+                PlayButtonView()
+                    .frame(width: 20, height: 20)
             }
         }
         .opacity(!hasMetadata && isAnimating ? 0.5 : 1.0)
