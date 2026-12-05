@@ -430,7 +430,7 @@ struct InteractView: View {
                     .redacted(reason: isFetchingSongs ? .placeholder : [])
                 }
                 .tintIndicator()
-                .background(Color("JHBackgroundColor2"))
+                .background(Color("JHBackgroundColor3"))
                 .navigationTitle("interact")
                 .navigationBarTitleDisplayMode(.inline)
                 .scrollDismissesKeyboard(.interactively)
