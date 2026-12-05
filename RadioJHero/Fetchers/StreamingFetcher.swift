@@ -40,10 +40,17 @@ class StreamingFetcher {
     private static var firstTime = true
 
     static func start() {
+        let audioSession = AVAudioSession.sharedInstance()
+
         if firstTime {
             firstTime = false
             registerForNotifications()
             setupRemoteTransportControls()
+            do {
+                try audioSession.setCategory(.playback, mode: .default, policy: .longFormAudio)
+            } catch {
+                print("Could not set audio session category: \(error)")
+            }
         }
 
         guard !_isRunning else {
@@ -54,8 +61,6 @@ class StreamingFetcher {
 
         Task {
             do {
-                let audioSession = AVAudioSession.sharedInstance()
-                try audioSession.setCategory(.playback, mode: .default, policy: .longFormAudio)
                 try await audioSession.activate()
             } catch {
                 print("No audio: \(error)")
