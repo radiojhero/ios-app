@@ -135,7 +135,7 @@ fileprivate struct NowViewInner: View {
                                 .marquee()
                             Spacer(minLength: 0)
                         }
-                        .frame(width: .infinity, height: 50)
+                        .frame(maxWidth: .infinity, maxHeight: 50)
                     }
                     .frame(maxWidth: .infinity)
                     .padding(10)
