@@ -78,7 +78,7 @@ fileprivate struct NextMetadata: Codable {
 
     struct NextRadioShows: Codable {
         var timestamp: Int64
-        var radio_show: [Metadata.RadioShow]
+        var radio_show: Metadata.RadioShow
     }
 
     var next_lyrics: [NextLyrics]
