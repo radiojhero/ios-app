@@ -164,7 +164,7 @@ fileprivate struct NowViewInner: View {
                     let currentTime = metadata?.current_time ?? 0
                     let startTime = song?.start_time ?? 0
 
-                    let currentProgress = TimeInterval((currentTime - startTime) / 1000)
+                    let currentProgress = TimeInterval(currentTime - startTime) / 1000
                     let offset = currentProgress + context.date.timeIntervalSince1970 - TimeInterval(currentTime) / 1000
                     let songProgress = !hasMetadata && duration == .infinity ? 0 : min(duration, offset)
 
@@ -268,8 +268,8 @@ fileprivate struct NowViewInner: View {
             }
     }
     .environment(router)
-    .onReceive(metadataPublisher) { notification in
-        metadataObject.data = notification.userInfo?["metadata"] as? Metadata
+    .onReceive(metadataPublisher) { _ in
+        metadataObject.data = MetadataFetcher.currentData
     }
     .environmentObject(metadataObject)
 }

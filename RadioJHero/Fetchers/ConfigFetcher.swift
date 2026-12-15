@@ -1,6 +1,6 @@
 import Foundation
 
-struct Settings {
+nonisolated struct Settings {
     static let configuration = "configuration"
     static let remoteConfigLoaded = "remoteConfigLoaded"
 }
@@ -87,7 +87,7 @@ class ConfigFetcher {
         print("Configuration fetched and parsed.")
     }
 
-    static func getConfig(_ key: String) -> Any? {
+    nonisolated static func getConfig(_ key: String) -> Any? {
         return UserDefaults.standard.dictionary(forKey: Settings.configuration)?[key]
     }
 }

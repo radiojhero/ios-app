@@ -1,6 +1,6 @@
 import Foundation
 
-struct Song: CustomStringConvertible, Hashable {
+nonisolated struct Song: CustomStringConvertible, Hashable {
     let album: String
     let artist: String
     let title: String

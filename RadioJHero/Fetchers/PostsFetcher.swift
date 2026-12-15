@@ -1,6 +1,6 @@
 import Foundation
 
-struct PostsData: Codable {
+nonisolated struct PostsData: Codable {
     struct Category: Codable {
         var id: String
         var title: String

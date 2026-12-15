@@ -78,8 +78,8 @@ struct CurrentSongView: View {
     let metadataPublisher = NotificationCenter.default.publisher(for: .metadataFetched)
 
     CurrentSongView()
-        .onReceive(metadataPublisher) { notification in
-            metadataObject.data = notification.userInfo?["metadata"] as? Metadata
+        .onReceive(metadataPublisher) { _ in
+            metadataObject.data = MetadataFetcher.currentData
         }
         .environmentObject(metadataObject)
 }

@@ -105,8 +105,8 @@ class StreamingFetcher {
 
     private static func registerForNotifications() {
         // swiftlint:disable:next discarded_notification_center_observer
-        NotificationCenter.default.addObserver(forName: .metadataFetched, object: nil, queue: nil) { notification in
-            setupNowPlaying(notification.userInfo?["metadata"] as? Metadata)
+        NotificationCenter.default.addObserver(forName: .metadataFetched, object: nil, queue: nil) { _ in
+            setupNowPlaying(MetadataFetcher.currentData)
         }
         NotificationCenter.default.addObserver(forName: AVAudioSession.didBecomeInactiveNotification, object: AVAudioSession.sharedInstance(), queue: nil) { notification in
             guard let context = notification.userInfo?[AVAudioSession.deactivationContextKey] as? AVAudioSession.DeactivationContext else {

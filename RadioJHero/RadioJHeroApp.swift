@@ -51,8 +51,8 @@ struct RadioJHeroApp: App {
 
         WindowGroup {
             ContentView()
-                .onReceive(metadataPublisher) { notification in
-                    metadataObject.data = notification.userInfo?["metadata"] as? Metadata
+                .onReceive(metadataPublisher) { _ in
+                    metadataObject.data = MetadataFetcher.currentData
                 }
                 .environmentObject(metadataObject)
         }
