@@ -172,7 +172,8 @@ struct InteractView: View {
         task.resume()
     }
 
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.dismiss)
+    private var dismiss
 
     var body: some View {
         NavigationStack {
@@ -452,6 +453,11 @@ struct InteractView: View {
                 .navigationTitle("interact")
                 .navigationBarTitleDisplayMode(.inline)
                 .scrollDismissesKeyboard(.interactively)
+                .toolbar {
+                    Button(role: .close) {
+                        dismiss()
+                    }
+                }
             }
             .opacity(isFetchingSongs && isAnimating ? 0.5 : 1.0)
             .task {

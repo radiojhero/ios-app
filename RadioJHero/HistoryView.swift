@@ -18,6 +18,9 @@ struct HistoryView: View {
 
     private var songs: ArraySlice<Metadata.SongEntry> { (metadata?.song_history ?? []).dropFirst(1) }
 
+    @Environment(\.dismiss)
+    private var dismiss
+
     var body: some View {
         NavigationStack {
             Group {
@@ -77,6 +80,11 @@ struct HistoryView: View {
             }
             .navigationTitle("now.history")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                Button(role: .close) {
+                    dismiss()
+                }
+            }
         }
     }
 }

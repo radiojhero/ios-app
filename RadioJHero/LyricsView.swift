@@ -70,6 +70,9 @@ struct LyricsView: View {
         }
     }
 
+    @Environment(\.dismiss)
+    private var dismiss
+
     var body: some View {
         NavigationStack {
             Group {
@@ -200,6 +203,11 @@ struct LyricsView: View {
             .background(Color("JHBackgroundColor3"))
             .navigationTitle("now.lyrics")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                Button(role: .close) {
+                    dismiss()
+                }
+            }
         }
     }
 }
